@@ -1,0 +1,3244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Google Cloud Professional Cloud DevOps Engineer - Exam Simulator
+    </title>
+    <style>
+      :root {
+        --primary: #1a73e8;
+        --primary-hover: #1557b0;
+        --bg: #f8f9fa;
+        --surface: #ffffff;
+        --text: #202124;
+        --text-muted: #5f6368;
+        --border: #dadce0;
+        --success: #1e8e3e;
+        --error: #d93025;
+        --warning: #f9ab00;
+        --radius: 8px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+      * {
+        box-sizing: border-box;
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+      }
+      header {
+        background-color: var(--surface);
+        padding: 1rem 2rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+      h1 {
+        margin: 0;
+        font-size: 1.25rem;
+        color: var(--text);
+      }
+      button {
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: background 0.2s;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+      }
+      .btn-primary {
+        background-color: var(--primary);
+        color: white;
+      }
+      .btn-primary:hover {
+        background-color: var(--primary-hover);
+      }
+      .btn-secondary {
+        background-color: transparent;
+        color: var(--primary);
+        border: 1px solid var(--border);
+      }
+      .btn-secondary:hover {
+        background-color: #f1f3f4;
+      }
+      .btn-icon {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        padding: 0.5rem;
+      }
+
+      main {
+        max-width: 1000px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        display: flex;
+        gap: 2rem;
+      }
+      .content {
+        flex: 1;
+      }
+      .sidebar {
+        width: 250px;
+        background: var(--surface);
+        padding: 1rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        height: fit-content;
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+      }
+
+      .card {
+        background: var(--surface);
+        padding: 2rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        margin-bottom: 1rem;
+      }
+
+      .setup-screen {
+        text-align: center;
+        max-width: 600px;
+        margin: 4rem auto;
+      }
+      .setup-screen label {
+        display: block;
+        margin: 1rem 0;
+        text-align: left;
+      }
+
+      .progress-container {
+        margin-bottom: 1.5rem;
+      }
+      .progress-bar {
+        height: 8px;
+        background: var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 0.5rem;
+      }
+      .progress-fill {
+        height: 100%;
+        background: var(--primary);
+        width: 0%;
+        transition: width 0.3s;
+      }
+
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+      }
+      .badge {
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        background: #e8f0fe;
+        color: var(--primary);
+        text-transform: uppercase;
+      }
+
+      .options {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin: 1.5rem 0;
+      }
+      .option {
+        padding: 1rem;
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        background: var(--surface);
+        text-align: left;
+        font-size: 1rem;
+      }
+      .option:hover:not(:disabled) {
+        border-color: var(--primary);
+        background: #f8f9fa;
+      }
+      .option.selected {
+        border-color: var(--primary);
+        background: #e8f0fe;
+      }
+      .option.correct {
+        border-color: var(--success);
+        background: #e6f4ea;
+      }
+      .option.incorrect {
+        border-color: var(--error);
+        background: #fce8e6;
+      }
+
+      .explanation {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background: #f1f3f4;
+        border-radius: var(--radius);
+        border-left: 4px solid var(--primary);
+        display: none;
+      }
+      .explanation.visible {
+        display: block;
+      }
+      .explanation a {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+      .grid-item {
+        padding: 0.5rem 0;
+        text-align: center;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        background: var(--surface);
+      }
+      .grid-item.answered {
+        background: #e8f0fe;
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+      .grid-item.flagged {
+        border-color: var(--warning);
+        border-width: 2px;
+      }
+      .grid-item.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .review-screen .card {
+        border-left: 6px solid var(--border);
+      }
+      .review-screen .card.is-correct {
+        border-left-color: var(--success);
+      }
+      .review-screen .card.is-incorrect {
+        border-left-color: var(--error);
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0;
+      }
+      .stat-card {
+        background: var(--surface);
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        text-align: center;
+      }
+      .stat-card h3 {
+        margin: 0;
+        font-size: 2rem;
+        color: var(--primary);
+      }
+
+      @media (max-width: 768px) {
+        header {
+          padding: 0.75rem 1rem;
+          gap: 0.5rem;
+        }
+        h1 {
+          font-size: 1rem;
+          flex: 1;
+          min-width: 0;
+        }
+        #btn-reset {
+          padding: 0.4rem 0.6rem;
+          font-size: 0.8rem;
+          white-space: nowrap;
+        }
+        main {
+          margin: 1rem auto;
+          padding: 0 0.75rem;
+          gap: 1rem;
+          flex-direction: column;
+        }
+        .card {
+          padding: 1.25rem;
+        }
+        .setup-screen {
+          margin: 1.5rem auto;
+        }
+        .sidebar {
+          width: 100%;
+          max-height: none;
+        }
+        .controls {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+        .controls button {
+          flex: 1 1 auto;
+        }
+        .question-header {
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+        .option {
+          padding: 0.85rem;
+          font-size: 0.95rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        header {
+          padding: 0.5rem 0.75rem;
+        }
+        h1 {
+          font-size: 0.95rem;
+        }
+        main {
+          padding: 0 0.5rem;
+        }
+        .card {
+          padding: 1rem;
+        }
+        .setup-screen {
+          margin: 1rem auto;
+        }
+        .grid {
+          grid-template-columns: repeat(4, 1fr);
+          gap: 0.4rem;
+        }
+        .grid-item {
+          font-size: 0.8rem;
+          padding: 0.45rem 0;
+        }
+        .option {
+          padding: 0.75rem;
+          font-size: 0.9rem;
+          gap: 0.6rem;
+        }
+        button {
+          padding: 0.5rem 0.75rem;
+          font-size: 0.85rem;
+        }
+        .stat-card {
+          padding: 1rem;
+        }
+        .stat-card h3 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Cloud DevOps Exam Simulator</h1>
+      <div
+        id="header-timer"
+        class="hidden"
+        style="font-weight: bold; font-variant-numeric: tabular-nums"
+      ></div>
+      <button id="btn-reset" class="btn-secondary">Reset / End Exam</button>
+    </header>
+
+    <main id="screen-setup" class="setup-screen card">
+      <h2>Configure Your Session</h2>
+      <p>Select a mode to begin testing your knowledge.</p>
+
+      <div
+        style="
+          text-align: left;
+          background: var(--bg);
+          padding: 1.5rem;
+          border-radius: var(--radius);
+          margin-bottom: 2rem;
+        "
+      >
+        <label>
+          <input type="radio" name="mode" value="practice" checked />
+          <strong>Practice Mode:</strong> See answers and explanations
+          immediately after selecting an option.
+        </label>
+        <label style="margin-top: 1rem">
+          <input type="radio" name="mode" value="exam" />
+          <strong>Exam Mode:</strong> No feedback until the end. Timed session.
+        </label>
+        <label
+          id="timer-config"
+          style="margin-left: 1.5rem; color: var(--text-muted)"
+        >
+          Time limit (minutes):
+          <input
+            type="number"
+            id="time-limit"
+            value="120"
+            min="10"
+            max="300"
+            style="width: 60px"
+          />
+        </label>
+      </div>
+
+      <button
+        id="btn-start"
+        class="btn-primary"
+        style="font-size: 1.1rem; padding: 0.75rem 2rem"
+      >
+        Start Exam
+      </button>
+    </main>
+
+    <main id="screen-quiz" class="hidden">
+      <div class="content">
+        <div class="progress-container">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              font-size: 0.9rem;
+              color: var(--text-muted);
+            "
+          >
+            <span id="progress-text">Question 1 of 100</span>
+            <span id="progress-stats">0 Answered | 0 Flagged</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="question-header">
+            <span id="q-section" class="badge">Section</span>
+            <button
+              id="btn-flag"
+              class="btn-secondary"
+              style="padding: 0.25rem 0.75rem"
+            >
+              🚩 Flag for review
+            </button>
+          </div>
+          <h3 id="q-stem" style="margin-top: 0"></h3>
+          <div class="options" id="q-options" role="radiogroup"></div>
+
+          <div id="q-explanation" class="explanation" aria-live="polite">
+            <strong>Explanation:</strong>
+            <p id="q-exp-text"></p>
+            <a id="q-exp-ref" href="#" target="_blank" rel="noopener noreferrer"
+              >Official Documentation &rarr;</a
+            >
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="btn-prev" class="btn-secondary">&larr; Previous</button>
+          <button id="btn-next" class="btn-primary">Next &rarr;</button>
+          <button
+            id="btn-submit"
+            class="btn-primary hidden"
+            style="background: var(--success)"
+          >
+            Submit Exam
+          </button>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <h3 style="margin-top: 0">Navigation</h3>
+        <div
+          style="
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+          "
+        >
+          Shortcuts: A,B,C,D to select | &larr; &rarr; to navigate | F to flag
+        </div>
+        <div class="grid" id="nav-grid"></div>
+      </aside>
+    </main>
+
+    <main id="screen-review" class="hidden" style="flex-direction: column">
+      <div class="card" style="text-align: center">
+        <h2>Exam Complete</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3><span id="res-score"></span>%</h3>
+            <p>Overall Score</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="res-status"></h3>
+            <p>Threshold: 70%</p>
+          </div>
+        </div>
+        <h3 style="text-align: left; margin-top: 2rem">Section Breakdown</h3>
+        <div
+          id="res-sections"
+          style="
+            text-align: left;
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: var(--radius);
+          "
+        ></div>
+      </div>
+
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 1rem;
+        "
+      >
+        <h3>Review Questions</h3>
+        <select id="review-filter" style="padding: 0.5rem; border-radius: 4px">
+          <option value="all">All Questions</option>
+          <option value="incorrect">Incorrect Only</option>
+          <option value="flagged">Flagged Only</option>
+        </select>
+      </div>
+
+      <div id="review-list"></div>
+    </main>
+
+    <script type="application/json" id="questions-data">
+      [
+        {
+          "id": 1,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "applied",
+          "stem": "Your organization consists of three distinct business units. Each business unit has its own IT team and manages its own applications, but the central security team mandates that no public IP addresses can be assigned to any Compute Engine instances across the entire company. How should you design this in the Google Cloud resource hierarchy?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create a separate Google Cloud Organization for each business unit. Apply an IAM custom role to block public IPs."
+            },
+            {
+              "key": "B",
+              "text": "Create a single Organization. Create a Folder for each business unit. Apply the 'constraints/compute.vmExternalIpAccess' Organization Policy at the Organization level."
+            },
+            {
+              "key": "C",
+              "text": "Create a single Organization. Create a single Project for all business units. Assign the Compute Network Admin role to the central security team."
+            },
+            {
+              "key": "D",
+              "text": "Create a single Organization. Create a Folder for each business unit. Create a VPC firewall rule at the Organization level to block port 80 and 443."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Folders are the recommended way to isolate departments or business units within a single Organization. Organization Policies (such as restricting external IPs) evaluate hierarchically and are best applied at the Organization or Folder level to enforce global governance, overriding lower-level IAM permissions. Firewalls control traffic, not the provisioning of public IPs.",
+          "reference": "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+        },
+        {
+          "id": 2,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "applied",
+          "stem": "A central network team is responsible for managing IP address spaces, subnets, and firewalls. Application developers in different projects need to deploy Compute Engine instances into these centrally managed subnets without gaining permissions to modify the network infrastructure. Which Google Cloud networking feature should you implement?",
+          "options": [
+            { "key": "A", "text": "VPC Network Peering" },
+            { "key": "B", "text": "Shared VPC" },
+            { "key": "C", "text": "Cloud VPN" },
+            { "key": "D", "text": "Private Service Connect" }
+          ],
+          "answer": "B",
+          "explanation": "Shared VPC allows an organization to connect resources from multiple projects to a common VPC network. The network team manages the 'host project' (where the VPC lives), and developers use 'service projects' to attach instances to the shared subnets, maintaining a strict separation of duties. VPC Peering is better for decentralized administration.",
+          "reference": "https://cloud.google.com/vpc/docs/shared-vpc"
+        },
+        {
+          "id": 3,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "complex",
+          "stem": "Your company is designing a secure Terraform deployment pipeline according to GitOps principles. The pipeline must deploy infrastructure across multiple environments (Dev, Stage, Prod). To minimize the blast radius of a compromised CI/CD pipeline, how should you manage the Terraform state and service accounts?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Use a single Terraform state file in a central bucket. Use one service account with Organization Admin privileges for all environments."
+            },
+            {
+              "key": "B",
+              "text": "Keep Terraform state files in the Git repository. Provision a distinct service account per environment with Editor roles."
+            },
+            {
+              "key": "C",
+              "text": "Store state files in separate Cloud Storage buckets per environment. Use a distinct Terraform service account for each environment, granting it permissions only for its respective environment."
+            },
+            {
+              "key": "D",
+              "text": "Use a single Cloud Storage bucket for all state files with object versioning enabled. Grant the CI/CD pipeline user-level IAM credentials."
+            }
+          ],
+          "answer": "C",
+          "explanation": "As outlined in the GFT Secure Terraform Pipeline whitepaper, environments should be handled separately. You should never keep multiple environments in a single Terraform state file, and you should use different Terraform service accounts for each environment, strictly limiting their permissions to that specific environment. State files should never be committed to Git due to sensitive data.",
+          "reference": "https://cloud.google.com/docs/terraform/best-practices-for-terraform"
+        },
+        {
+          "id": 4,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "foundational",
+          "stem": "Your team heavily uses Kubernetes and wants to manage Google Cloud resources (such as Cloud SQL instances and Pub/Sub topics) using the same declarative YAML manifests and `kubectl` workflows they use for their applications. Which Google Cloud tool should you recommend?",
+          "options": [
+            { "key": "A", "text": "Cloud Deployment Manager" },
+            { "key": "B", "text": "Terraform" },
+            { "key": "C", "text": "Config Connector" },
+            { "key": "D", "text": "Cloud Foundation Toolkit" }
+          ],
+          "answer": "C",
+          "explanation": "Config Connector is a Kubernetes add-on that allows you to manage Google Cloud resources through Kubernetes. It extends the Kubernetes API, allowing you to create and configure GCP resources using standard Kubernetes YAML configurations and tools like kubectl.",
+          "reference": "https://cloud.google.com/config-connector/docs/overview"
+        },
+        {
+          "id": 5,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "complex",
+          "stem": "A large enterprise manages 50+ GKE clusters across multiple regions. They want to standardize authentication to Google Cloud APIs for applications running in these clusters without managing short-lived service account keys manually. They also want to group these clusters to apply consistent configurations. What combination of features should you use?",
+          "options": [
+            { "key": "A", "text": "GKE Fleets and Fleet Workload Identity" },
+            { "key": "B", "text": "Shared VPC and GKE Sandbox" },
+            { "key": "C", "text": "Config Connector and Cloud Identity" },
+            { "key": "D", "text": "GKE Ingress and Identity-Aware Proxy (IAP)" }
+          ],
+          "answer": "A",
+          "explanation": "GKE Fleets allow you to logically group and normalize multiple GKE clusters. Fleet Workload Identity allows workloads across the entire fleet to authenticate to Google Cloud APIs seamlessly without downloading or rotating JSON service account keys.",
+          "reference": "https://cloud.google.com/kubernetes-engine/docs/fleets-overview"
+        },
+        {
+          "id": 6,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "applied",
+          "stem": "You are migrating on-premises applications to Google Cloud. You want to provision a secure developer environment that prevents source code from being downloaded to developers' local physical laptops, ensuring all code remains within the VPC. Which service best meets this requirement?",
+          "options": [
+            { "key": "A", "text": "Google Cloud Shell" },
+            { "key": "B", "text": "Cloud Workstations" },
+            { "key": "C", "text": "Compute Engine custom images" },
+            { "key": "D", "text": "Identity-Aware Proxy (IAP) TCP forwarding" }
+          ],
+          "answer": "B",
+          "explanation": "Cloud Workstations provides fully managed, customizable, and secure development environments on Google Cloud. It runs inside your VPC, supports VPC Service Controls, and prevents code exfiltration by keeping the development environment and source code entirely within the cloud.",
+          "reference": "https://cloud.google.com/workstations/docs/overview"
+        },
+        {
+          "id": 7,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "foundational",
+          "stem": "Your organization wants to ensure that developers can deploy infrastructure changes using Terraform, but compliance policies dictate that no changes can be applied to production without a peer review and an automated policy check (e.g., verifying no public IPs are provisioned). What is the best point in the pipeline to enforce this automated policy check?",
+          "options": [
+            {
+              "key": "A",
+              "text": "During the pre-deployment phase, by running a tool like Forseti Terraform Validator or HashiCorp Sentinel against the Terraform plan."
+            },
+            {
+              "key": "B",
+              "text": "During the post-deployment phase, by scanning the live GCP environment using Security Command Center."
+            },
+            {
+              "key": "C",
+              "text": "During the IDE phase, by installing a linter on all developers' local machines."
+            },
+            {
+              "key": "D",
+              "text": "During the execution phase, by using a custom Terraform provider."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Policy-as-code tools like Forseti Terraform Validator, Sentinel, or OPA should evaluate the `terraform plan` output prior to `terraform apply`. This pre-deployment verification acts as a gate to prevent non-compliant infrastructure from ever being provisioned.",
+          "reference": "https://cloud.google.com/docs/terraform/policy-validation"
+        },
+        {
+          "id": 8,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "applied",
+          "stem": "You are configuring a CI/CD pipeline that accesses Google Cloud resources from a third-party CI provider (e.g., GitHub Actions, GitLab CI). To adhere to the principle of least privilege and avoid managing long-lived static credentials, how should the CI system authenticate to Google Cloud?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create a service account, download a JSON key, and store it as a masked secret in the CI system."
+            },
+            {
+              "key": "B",
+              "text": "Use Workload Identity Federation to configure an identity pool and provider mapping for the CI system."
+            },
+            {
+              "key": "C",
+              "text": "Generate an OAuth 2.0 refresh token and rotate it every 30 days."
+            },
+            {
+              "key": "D",
+              "text": "Expose the Google Cloud APIs publicly and restrict access using an IP allowlist matching the CI system's egress IPs."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Workload Identity Federation is the recommended approach for granting external identities (like GitHub Actions or GitLab) access to Google Cloud. It eliminates the need to download and manage static service account keys by exchanging external tokens for short-lived Google Cloud access tokens.",
+          "reference": "https://cloud.google.com/iam/docs/workload-identity-federation"
+        },
+        {
+          "id": 9,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "complex",
+          "stem": "A DevOps engineer is using Terraform to manage GCP infrastructure. The state file is stored in a Cloud Storage bucket. Occasionally, two engineers trigger pipeline builds simultaneously, causing race conditions and partial failures. How can you prevent concurrent executions from corrupting the state?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Enable Object Versioning on the Cloud Storage bucket."
+            },
+            {
+              "key": "B",
+              "text": "Switch the Terraform backend from Cloud Storage to Cloud SQL."
+            },
+            {
+              "key": "C",
+              "text": "Ensure the 'gcs' backend is configured, as it natively supports state locking."
+            },
+            {
+              "key": "D",
+              "text": "Use a local backend and commit the state file to the Git repository before running `apply`."
+            }
+          ],
+          "answer": "C",
+          "explanation": "The Terraform `gcs` backend natively supports state locking. When configured, it automatically locks the state for all operations that could write state, preventing concurrent runs from corrupting the state file. Object versioning is recommended for backup, but locking is what prevents concurrent race conditions.",
+          "reference": "https://www.terraform.io/language/settings/backends/gcs"
+        },
+        {
+          "id": 10,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "applied",
+          "stem": "You need to securely connect a Google Cloud VPC to a third-party managed service (SaaS) hosted in a different Google Cloud organization. You want to ensure the traffic never traverses the public internet and you want to avoid overlapping IP address issues between your VPC and the SaaS provider. Which service should you use?",
+          "options": [
+            { "key": "A", "text": "VPC Network Peering" },
+            { "key": "B", "text": "Private Service Connect" },
+            { "key": "C", "text": "Shared VPC" },
+            { "key": "D", "text": "Cloud VPN" }
+          ],
+          "answer": "B",
+          "explanation": "Private Service Connect allows you to securely access published services in another VPC network (like a third-party SaaS on GCP) using private IP addresses from your own VPC. It handles NAT automatically, mitigating overlapping IP issues, which is a major limitation of VPC Network Peering.",
+          "reference": "https://cloud.google.com/vpc/docs/private-service-connect"
+        },
+        {
+          "id": 11,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "foundational",
+          "stem": "When designing a Google Cloud resource hierarchy, you need to ensure that specific project-level administrators cannot inadvertently grant the `roles/owner` role to external users. Which feature natively allows you to place upper bounds on the permissions that project admins can grant?",
+          "options": [
+            { "key": "A", "text": "Organization Policies" },
+            { "key": "B", "text": "IAM Custom Roles" },
+            { "key": "C", "text": "IAM Deny Policies" },
+            { "key": "D", "text": "VPC Service Controls" }
+          ],
+          "answer": "A",
+          "explanation": "Organization Policies, specifically the 'Domain Restricted Sharing' constraint, limit the domains from which IAM identities can be added to IAM policies. More broadly, IAM Deny policies can explicitly restrict granting specific permissions, but Domain Restricted Sharing is the canonical feature for blocking external users.",
+          "reference": "https://cloud.google.com/resource-manager/docs/organization-policy/restricting-domains"
+        },
+        {
+          "id": 12,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "complex",
+          "stem": "Your company wants to spin up an ephemeral environment for every feature branch pull request. The environment consists of a set of microservices deployed to Kubernetes. To optimize costs and operational overhead, how should you architect these ephemeral environments?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create a new GKE cluster for each pull request and delete it upon merge."
+            },
+            {
+              "key": "B",
+              "text": "Deploy to a shared non-production GKE cluster, using a dedicated, dynamically generated Kubernetes Namespace for each pull request."
+            },
+            {
+              "key": "C",
+              "text": "Provision a new Google Cloud Project for each pull request containing a GKE cluster."
+            },
+            {
+              "key": "D",
+              "text": "Run a local Minikube cluster inside the Cloud Build execution environment for each PR."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Namespaces are the standard Kubernetes abstraction for multi-tenancy and environment isolation within a single cluster. Spinning up entire GKE clusters or GCP projects per PR takes too long (10-15 minutes) and incurs excessive baseline costs. A shared non-prod cluster using namespaces achieves high density, fast provisioning, and cost efficiency.",
+          "reference": "https://cloud.google.com/kubernetes-engine/docs/concepts/multitenancy-overview"
+        },
+        {
+          "id": 13,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "applied",
+          "stem": "A developer is writing a deployment script in the terminal and forgets the exact `gcloud` command to create a regional GKE cluster. They want an AI-assisted explanation and command generation directly in their terminal without switching to a web browser. Which tool should they use?",
+          "options": [
+            { "key": "A", "text": "Gemini in the Google Cloud Console" },
+            { "key": "B", "text": "Cloud Shell Editor" },
+            { "key": "C", "text": "Gemini Code Assist in the IDE" },
+            {
+              "key": "D",
+              "text": "Gemini for Google Cloud CLI (gcloud interactive)"
+            }
+          ],
+          "answer": "D",
+          "explanation": "Gemini for Google Cloud CLI brings AI assistance directly to the terminal. By using `gcloud beta interactive` or asking Gemini via the CLI, developers can get command suggestions, explanations, and syntax help without leaving their terminal environment.",
+          "reference": "https://cloud.google.com/gemini/docs/discover/write-gcloud-commands"
+        },
+        {
+          "id": 14,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "applied",
+          "stem": "Your Terraform pipeline currently uses a single system account (`terraform@prod-project.iam.gserviceaccount.com`) to deploy across all environments (Dev, QA, Prod). A security review highlights this as a risk. What is the best practice to secure Terraform deployments across environments?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Use the same service account but require two-factor authentication (2FA) inside the CI/CD pipeline."
+            },
+            {
+              "key": "B",
+              "text": "Create separate system accounts for each environment. Ensure the Prod system account can only be assumed by the CI/CD pipeline during an approved release."
+            },
+            {
+              "key": "C",
+              "text": "Remove the service account entirely and require engineers to run `terraform apply` locally using their personal credentials."
+            },
+            {
+              "key": "D",
+              "text": "Attach a VPC Service Control perimeter around the CI/CD pipeline."
+            }
+          ],
+          "answer": "B",
+          "explanation": "As detailed in the Secure Terraform Pipeline whitepaper, environments must maintain separation. Different system accounts must be used for Dev, Stage, and Prod. The Prod system account should be tightly controlled and only available to the pipeline during an approved release phase (just-in-time access).",
+          "reference": "https://cloud.google.com/docs/terraform/best-practices-for-terraform#separate-environments"
+        },
+        {
+          "id": 15,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "foundational",
+          "stem": "Which Google Cloud resource hierarchy node is automatically created when you associate a Google Workspace or Cloud Identity account with Google Cloud?",
+          "options": [
+            { "key": "A", "text": "Folder" },
+            { "key": "B", "text": "Organization" },
+            { "key": "C", "text": "Project" },
+            { "key": "D", "text": "Billing Account" }
+          ],
+          "answer": "B",
+          "explanation": "The Organization resource is the root node of the Google Cloud resource hierarchy. It is automatically provisioned when you link a Google Workspace or Cloud Identity domain to Google Cloud.",
+          "reference": "https://cloud.google.com/resource-manager/docs/creating-managing-organization"
+        },
+        {
+          "id": 16,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "complex",
+          "stem": "An SRE team is designing a custom IAM role to allow a pipeline to restart Compute Engine instances but strictly prevent the pipeline from deleting instances or modifying firewalls. After creating the custom role, they find the pipeline fails to restart instances. What is the most likely cause?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The custom role lacks the `compute.instances.setMetadata` permission."
+            },
+            {
+              "key": "B",
+              "text": "The custom role does not include the `compute.instances.start` and `compute.instances.stop` permissions."
+            },
+            {
+              "key": "C",
+              "text": "Custom roles cannot be applied to Service Accounts; only primitive roles can."
+            },
+            {
+              "key": "D",
+              "text": "The pipeline requires `roles/compute.networkAdmin` to modify instance states."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Custom roles must explicitly include all required underlying permissions. To restart an instance, the service account needs the specific permissions to stop and start the instance (`compute.instances.start`, `compute.instances.stop`, or `compute.instances.reset`). Custom roles are perfectly valid for Service Accounts.",
+          "reference": "https://cloud.google.com/iam/docs/understanding-custom-roles"
+        },
+        {
+          "id": 17,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "applied",
+          "stem": "A company wants to ensure that specific resources (like Cloud SQL and GKE clusters) are completely isolated from the internet and can only be accessed by approved API clients within their internal network. Which Google Cloud security feature achieves this perimeter-level isolation?",
+          "options": [
+            { "key": "A", "text": "Cloud Armor" },
+            { "key": "B", "text": "VPC Service Controls" },
+            { "key": "C", "text": "Identity-Aware Proxy (IAP)" },
+            { "key": "D", "text": "Private Google Access" }
+          ],
+          "answer": "B",
+          "explanation": "VPC Service Controls allow you to define security perimeters around Google Cloud managed services (like Cloud SQL or Cloud Storage) to mitigate data exfiltration risks. It prevents unauthorized read/write access from outside the perimeter, even if the user has valid IAM credentials.",
+          "reference": "https://cloud.google.com/vpc-service-controls/docs/overview"
+        },
+        {
+          "id": 18,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "foundational",
+          "stem": "Your organization uses a 'Landing Zone' architecture. What is the primary purpose of a Landing Zone in Google Cloud?",
+          "options": [
+            {
+              "key": "A",
+              "text": "A temporary project used to test code before pushing to production."
+            },
+            {
+              "key": "B",
+              "text": "A foundational infrastructure setup that includes identity, network, security, and resource hierarchy baselines."
+            },
+            {
+              "key": "C",
+              "text": "A specific subnet in a Shared VPC designated for web servers."
+            },
+            {
+              "key": "D",
+              "text": "A CI/CD pipeline template provided by Google Cloud Deploy."
+            }
+          ],
+          "answer": "B",
+          "explanation": "A Landing Zone is an environment that's been provisioned and prepared to host workloads. It provides a baseline architecture encompassing IAM, resource hierarchy, network design (like Shared VPC), logging, and security controls, allowing teams to securely deploy applications.",
+          "reference": "https://cloud.google.com/architecture/landing-zones"
+        },
+        {
+          "id": 19,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "applied",
+          "stem": "You are using Config Connector to manage Google Cloud resources from a GKE cluster. You want to ensure that resources created by Config Connector in Namespace A are isolated from resources created in Namespace B. How do you configure Config Connector to manage IAM and billing boundaries effectively?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Annotate each Kubernetes Namespace with `cnrm.cloud.google.com/project-id` to map them to distinct Google Cloud projects."
+            },
+            {
+              "key": "B",
+              "text": "Deploy a separate GKE cluster for each Config Connector namespace."
+            },
+            {
+              "key": "C",
+              "text": "Use a single GCP project and differentiate resources using Kubernetes labels."
+            },
+            {
+              "key": "D",
+              "text": "Configure Config Connector to run in 'cluster mode' only."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Config Connector allows you to organize resources by mapping a Kubernetes Namespace to a specific Google Cloud Project using the `cnrm.cloud.google.com/project-id` annotation. This maps Kubernetes multi-tenancy directly to GCP project boundaries.",
+          "reference": "https://cloud.google.com/config-connector/docs/how-to/organizing-resources"
+        },
+        {
+          "id": 20,
+          "section": "Bootstrapping and maintaining a Google Cloud organization",
+          "difficulty": "complex",
+          "stem": "When designing a large-scale Terraform infrastructure, the state file has become massive, leading to slow `terraform plan` executions. A minor change in one system risks destroying resources in another. What is the best architectural approach to fix this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Upgrade to a larger Compute Engine instance for the CI/CD runner."
+            },
+            {
+              "key": "B",
+              "text": "Disable Terraform state locking to increase concurrent evaluation speed."
+            },
+            {
+              "key": "C",
+              "text": "Decompose the monolithic Terraform project into smaller, decoupled projects/workspaces (e.g., Shared Networking, Core Infrastructure, Application layer)."
+            },
+            {
+              "key": "D",
+              "text": "Switch from the GCS backend to the local backend to avoid network latency."
+            }
+          ],
+          "answer": "C",
+          "explanation": "As stated in the GFT whitepaper, if a Terraform configuration grows too big, plans become slow and refactoring becomes risky. You should divide the infrastructure into layers (e.g., networking, base infrastructure, applications) and distinct projects to reduce the blast radius and speed up execution.",
+          "reference": "https://cloud.google.com/docs/terraform/best-practices-for-terraform#organize-by-environments"
+        },
+        {
+          "id": 21,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "foundational",
+          "stem": "Your CI pipeline runs in Cloud Build. You want to build a Docker image and push it to Artifact Registry, tagging the image with the Git commit hash. Which default substitution variable should you use in your `cloudbuild.yaml`?",
+          "options": [
+            { "key": "A", "text": "$COMMIT_HASH" },
+            { "key": "B", "text": "$GIT_COMMIT" },
+            { "key": "C", "text": "$SHORT_SHA" },
+            { "key": "D", "text": "$BUILD_ID" }
+          ],
+          "answer": "C",
+          "explanation": "Cloud Build provides several default substitutions. `$SHORT_SHA` provides the first 7 characters of the commit hash, which is the standard and widely used convention for tagging container images.",
+          "reference": "https://cloud.google.com/build/docs/configuring-builds/substitute-variable-values"
+        },
+        {
+          "id": 22,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "You are managing container images in Artifact Registry. Security policies dictate that no image with 'Critical' vulnerabilities can be deployed to the production GKE cluster. How should you enforce this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Configure Artifact Registry IAM to revoke read permissions if a vulnerability is found."
+            },
+            {
+              "key": "B",
+              "text": "Use Binary Authorization coupled with Artifact Analysis vulnerability scanning to block deployment of non-compliant images at the GKE admission controller level."
+            },
+            {
+              "key": "C",
+              "text": "Write a bash script in Cloud Build that greps the Dockerfile for outdated apt-get packages."
+            },
+            {
+              "key": "D",
+              "text": "Enable Google Cloud Armor to intercept pod startup requests."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Binary Authorization integrates with Artifact Analysis to evaluate image vulnerability scan results. You can create a policy that requires an image to be signed off by a 'Vulnerability Scanner Attestor', blocking the GKE deployment if critical CVEs are present.",
+          "reference": "https://cloud.google.com/binary-authorization/docs/overview"
+        },
+        {
+          "id": 23,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "foundational",
+          "stem": "You are migrating a custom continuous delivery process to Google Cloud Deploy. Which two configuration files are strictly required to define the delivery pipeline and the rendering/deployment specifics?",
+          "options": [
+            { "key": "A", "text": "cloudbuild.yaml and kubernetes.yaml" },
+            { "key": "B", "text": "delivery-pipeline.yaml and skaffold.yaml" },
+            { "key": "C", "text": "deploy.json and kustomization.yaml" },
+            { "key": "D", "text": "helm.yaml and pipeline.yaml" }
+          ],
+          "answer": "B",
+          "explanation": "Google Cloud Deploy requires a `delivery-pipeline.yaml` (or similarly named file) to define the pipeline progression (targets/environments) and relies natively on `skaffold.yaml` to dictate how the manifests are rendered and deployed.",
+          "reference": "https://cloud.google.com/deploy/docs/delivery-pipeline-configuration"
+        },
+        {
+          "id": 24,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "You are using Google Cloud Deploy to release a new version of an application to a GKE cluster. You want to route 10% of traffic to the new version, monitor it for errors, and then manually advance it to 50%, and finally 100%. Which deployment strategy should you configure in your delivery pipeline?",
+          "options": [
+            { "key": "A", "text": "Blue/Green deployment" },
+            { "key": "B", "text": "Rolling update" },
+            { "key": "C", "text": "Canary deployment" },
+            { "key": "D", "text": "Recreate deployment" }
+          ],
+          "answer": "C",
+          "explanation": "A Canary deployment strategy involves progressively shifting a percentage of traffic (e.g., 10%, 50%, 100%) to a new version to validate stability before full rollout. Cloud Deploy natively supports canary deployments to GKE using Gateway API or Service Networking.",
+          "reference": "https://cloud.google.com/deploy/docs/canary"
+        },
+        {
+          "id": 25,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "complex",
+          "stem": "Your Cloud Build pipeline executes integration tests that require a database password. Currently, the password is hardcoded as an environment variable in the `cloudbuild.yaml`, which violates security policies. What is the most secure and Google-recommended way to provide this secret to the pipeline?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Base64 encode the password and decode it inside the build step."
+            },
+            {
+              "key": "B",
+              "text": "Store the password in a private GitHub repository and clone it during the build."
+            },
+            {
+              "key": "C",
+              "text": "Store the password in Secret Manager and map it to an environment variable in `cloudbuild.yaml` using the `availableSecrets` configuration."
+            },
+            {
+              "key": "D",
+              "text": "Pass the secret using an inline Cloud KMS decryption command via the `gcloud` CLI."
+            }
+          ],
+          "answer": "C",
+          "explanation": "Secret Manager is the GCP native service for storing sensitive data. Cloud Build integrates natively with Secret Manager using the `availableSecrets` block, securely fetching and injecting the secret into the build step's environment without exposing it in the codebase.",
+          "reference": "https://cloud.google.com/build/docs/securing-builds/use-secrets"
+        },
+        {
+          "id": 26,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "Your Cloud Build pipeline needs to deploy a database schema migration to a Cloud SQL instance that has only a private IP address located within your VPC. The pipeline is currently failing because it cannot reach the database. How should you modify the CI/CD architecture to allow Cloud Build to access the private database securely?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Assign a public IP to the Cloud SQL instance and restrict access using an Authorized Network for Cloud Build."
+            },
+            {
+              "key": "B",
+              "text": "Create a Cloud Build Private Pool that is peered with your VPC network."
+            },
+            {
+              "key": "C",
+              "text": "Deploy a Cloud NAT gateway in your VPC to route the traffic from Cloud Build."
+            },
+            {
+              "key": "D",
+              "text": "Use Serverless VPC Access connectors directly in the `cloudbuild.yaml` file."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Cloud Build Private Pools are dedicated worker pools that run within a tenant project but can be peered with your own VPC network. This allows the build steps to securely access internal resources, such as private Cloud SQL instances or internal GKE clusters, without exposing them to the public internet.",
+          "reference": "https://cloud.google.com/build/docs/private-pools/private-pools-overview"
+        },
+        {
+          "id": 27,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "A recent release deployed via Google Cloud Deploy to the production GKE cluster is causing high error rates. You need to immediately revert the environment to the previously known good state. What is the Google-recommended approach to rollback using Cloud Deploy?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Run `kubectl rollout undo deployment` directly against the production cluster."
+            },
+            {
+              "key": "B",
+              "text": "Use the `gcloud deploy rollouts rollback` command to automatically create a new rollout targeting the previous successful release."
+            },
+            {
+              "key": "C",
+              "text": "Revert the commit in the Git repository and wait for the CI pipeline to trigger a new release."
+            },
+            {
+              "key": "D",
+              "text": "Use `gcloud deploy releases abandon` to stop the current release and revert the state."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Google Cloud Deploy provides a native rollback mechanism. The `gcloud deploy rollouts rollback` command (or using the rollback button in the Console) creates a new rollout that redeploys the exact artifacts and configuration of the previously successful release. Reverting in Git takes longer and does not provide immediate mitigation.",
+          "reference": "https://cloud.google.com/deploy/docs/rollback"
+        },
+        {
+          "id": 28,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "Your CI pipeline generates multiple ephemeral container images for feature branches, consuming excessive storage in Artifact Registry. You want to automatically delete images that are older than 30 days but keep any image tagged with 'production'. How should you implement this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Configure Cloud Storage Object Lifecycle management on the underlying bucket backing Artifact Registry."
+            },
+            {
+              "key": "B",
+              "text": "Set up a Cloud Scheduler cron job to run a script that loops through and deletes images via the `gcloud` CLI."
+            },
+            {
+              "key": "C",
+              "text": "Configure Artifact Registry Cleanup Policies on the repository using a 'delete' condition for age > 30d and a 'keep' condition for the 'production' tag."
+            },
+            {
+              "key": "D",
+              "text": "Use Artifact Registry Quotas to set a strict limit on repository size, forcing automatic deletion of the oldest images."
+            }
+          ],
+          "answer": "C",
+          "explanation": "Artifact Registry Cleanup Policies allow you to automate the deletion of old or unused artifacts based on specific criteria such as age, tag state (e.g., untagged), or tag prefixes, while explicitly keeping images that match certain rules (e.g., tagged 'production').",
+          "reference": "https://cloud.google.com/artifact-registry/docs/repositories/cleanup-policy"
+        },
+        {
+          "id": 29,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "complex",
+          "stem": "Your organization is adopting the Supply-chain Levels for Software Artifacts (SLSA) framework. You need to ensure that container images built in Cloud Build generate verifiable provenance metadata to prove they were built by a trusted CI/CD process. How should you configure this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Set the `requestedVerifyOption` to `VERIFIED` in your `cloudbuild.yaml` to instruct Cloud Build to automatically generate and sign SLSA provenance."
+            },
+            {
+              "key": "B",
+              "text": "Write a custom build step using `gpg` to sign the image digest and upload the signature to a public key server."
+            },
+            {
+              "key": "C",
+              "text": "Enable Binary Authorization in 'dry run' mode on the GKE cluster."
+            },
+            {
+              "key": "D",
+              "text": "Use Artifact Registry IAM policies to restrict 'Writer' access to the Cloud Build service account."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Cloud Build natively supports the generation of SLSA level 3 build provenance. By configuring `requestedVerifyOption: VERIFIED` in your build configuration, Cloud Build generates verifiable, signed metadata that documents the build environment, source, and steps.",
+          "reference": "https://cloud.google.com/build/docs/securing-builds/view-build-provenance"
+        },
+        {
+          "id": 30,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "foundational",
+          "stem": "You have a Google Cloud Deploy delivery pipeline progressing from Staging to Production. You want to ensure that no rollout proceeds to Production without explicit manual sign-off from the QA team. Where do you configure this requirement?",
+          "options": [
+            {
+              "key": "A",
+              "text": "In the `skaffold.yaml` file, under the production profile."
+            },
+            {
+              "key": "B",
+              "text": "In the `delivery-pipeline.yaml` file, by setting `requireApproval: true` on the Production target."
+            },
+            {
+              "key": "C",
+              "text": "In the `cloudbuild.yaml` file, by adding an interactive prompt step."
+            },
+            {
+              "key": "D",
+              "text": "In the IAM policies, by revoking the 'Deploy Runner' role from the CI pipeline."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Manual approvals in Google Cloud Deploy are configured at the Target level within the delivery pipeline definition. Setting `requireApproval: true` on the Target forces the rollout to pause in a 'Pending Approval' state until a user with the `roles/clouddeploy.approver` role approves it.",
+          "reference": "https://cloud.google.com/deploy/docs/manage-approvals"
+        },
+        {
+          "id": 31,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "Your team is deploying a new microservice. The business requires zero downtime during deployments and the ability to instantly cut back to the previous version if an issue is detected without redeploying. Which deployment strategy best fits this requirement?",
+          "options": [
+            { "key": "A", "text": "Rolling update" },
+            { "key": "B", "text": "Canary deployment" },
+            { "key": "C", "text": "Recreate deployment" },
+            { "key": "D", "text": "Blue/Green deployment" }
+          ],
+          "answer": "D",
+          "explanation": "A Blue/Green deployment provisions an entirely new set of instances (Green) alongside the existing ones (Blue). Once Green is verified, traffic is flipped instantly via a load balancer. If an issue occurs, traffic can be instantly flipped back to Blue, achieving zero downtime and instant rollback.",
+          "reference": "https://cloud.google.com/architecture/application-deployment-and-testing-strategies#bluegreen_deployments"
+        },
+        {
+          "id": 32,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "You are designing a CI/CD pipeline. Your applications need to securely decrypt small configuration payloads at runtime. You want to manage the encryption keys in Google Cloud, rotate them automatically, and ensure the actual payloads are NEVER stored within the key management service itself. Which service should you choose?",
+          "options": [
+            { "key": "A", "text": "Secret Manager" },
+            { "key": "B", "text": "Cloud Key Management Service (KMS)" },
+            {
+              "key": "C",
+              "text": "Cloud Storage with Customer-Managed Encryption Keys (CMEK)"
+            },
+            { "key": "D", "text": "Binary Authorization" }
+          ],
+          "answer": "B",
+          "explanation": "Cloud KMS is designed for cryptographic operations (encrypt/decrypt) using keys managed by Google Cloud. You pass the ciphertext to KMS, it decrypts it, and returns the plaintext. Secret Manager, conversely, is designed to store the actual sensitive payload (passwords, certificates) within the service.",
+          "reference": "https://cloud.google.com/security/products/security-key-management"
+        },
+        {
+          "id": 33,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "foundational",
+          "stem": "You are using Skaffold with Google Cloud Deploy to manage Kubernetes manifests. Your application requires different environment variables, replica counts, and labels depending on whether it is deployed to the Dev, Staging, or Prod target. How should you structure your `skaffold.yaml` to handle these differences?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create three separate `skaffold.yaml` files (one for each environment)."
+            },
+            {
+              "key": "B",
+              "text": "Use Skaffold Profiles to define environment-specific overrides and patching."
+            },
+            {
+              "key": "C",
+              "text": "Use bash string substitution (`sed`) in a Cloud Build step prior to passing the files to Cloud Deploy."
+            },
+            {
+              "key": "D",
+              "text": "Configure the environment variables directly in the Cloud Deploy `delivery-pipeline.yaml`."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Skaffold Profiles allow you to define different build, test, and deploy configurations for different contexts (like Dev, Staging, Prod) within a single `skaffold.yaml` file. Cloud Deploy natively leverages these profiles during the rendering phase to generate environment-specific manifests.",
+          "reference": "https://skaffold.dev/docs/environment/profiles/"
+        },
+        {
+          "id": 34,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "complex",
+          "stem": "To secure your software supply chain, you must ensure that a container image is only allowed to run on a production GKE cluster if it has been successfully scanned for vulnerabilities AND approved by the QA team. Which combination of Binary Authorization features should you implement?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Configure a Continuous Validation rule using Security Command Center."
+            },
+            {
+              "key": "B",
+              "text": "Use a single built-in attestor tied to the default Compute Engine service account."
+            },
+            {
+              "key": "C",
+              "text": "Create custom Attestors (one for Vuln Scanning, one for QA). Configure the Binary Authorization policy to require attestations from both before allowing deployment."
+            },
+            {
+              "key": "D",
+              "text": "Configure Artifact Registry to block downloads of images that do not have a QA tag."
+            }
+          ],
+          "answer": "C",
+          "explanation": "Binary Authorization uses Attestors to verify that a specific process or check has been completed. By creating distinct attestors (e.g., a vulnerability scanner attestor and a manual QA attestor), you can define a policy that enforces the presence of cryptographic signatures from both before GKE admits the pod.",
+          "reference": "https://cloud.google.com/binary-authorization/docs/attestors"
+        },
+        {
+          "id": 35,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "Your Cloud Build pipeline compiles a large Java Maven application. The build takes 15 minutes because it downloads identical Maven dependencies from the internet on every run. How can you significantly reduce this build time?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Increase the machine type in the Cloud Build configuration to `E2_HIGHCPU_32`."
+            },
+            {
+              "key": "B",
+              "text": "Implement Cloud Storage caching by copying the `.m2` dependency directory to a GCS bucket at the end of the build, and restoring it at the beginning of the next build."
+            },
+            {
+              "key": "C",
+              "text": "Switch the build to use a Cloud Build Private Pool."
+            },
+            {
+              "key": "D",
+              "text": "Use Artifact Registry Virtual Repositories to bypass Maven Central."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Because Cloud Build environments are ephemeral, local directories are lost between builds. By explicitly caching dependency directories (like `.m2` for Maven or `node_modules` for Node.js) to a Cloud Storage bucket and restoring them in subsequent builds, you avoid redundant network downloads, significantly speeding up build times.",
+          "reference": "https://cloud.google.com/build/docs/optimize-builds/speeding-up-builds#caching_directories_with_google_cloud_storage"
+        },
+        {
+          "id": 36,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "complex",
+          "stem": "You are using Google Cloud Deploy. During the rendering phase, Skaffold needs to pull a proprietary Helm chart hosted on an internal corporate server that is only accessible via a peering connection from your VPC. By default, the Cloud Deploy render process times out trying to reach the server. How should you resolve this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Configure Cloud Deploy to use an Execution Environment mapped to a Cloud Build Private Pool that is peered to your VPC."
+            },
+            {
+              "key": "B",
+              "text": "Expose the Helm server to the public internet using an External HTTP(S) Load Balancer."
+            },
+            {
+              "key": "C",
+              "text": "Configure the GKE target cluster to pull the Helm chart instead of rendering it in Cloud Deploy."
+            },
+            { "key": "D", "text": "Add a NAT Gateway to your VPC." }
+          ],
+          "answer": "A",
+          "explanation": "Cloud Deploy uses Cloud Build under the hood for its 'render' and 'deploy' operations. By default, these run in a Google-managed public pool. To access private resources within your VPC during rendering or deployment, you must configure Cloud Deploy Execution Environments to use a Cloud Build Private Pool peered with your network.",
+          "reference": "https://cloud.google.com/deploy/docs/execution-environment"
+        },
+        {
+          "id": 37,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "Your development team wants to decouple 'deployment' from 'release'. They want to deploy code to production servers on Monday, but the new functionality should remain dormant until marketing announces it on Friday. Which strategy should they use?",
+          "options": [
+            { "key": "A", "text": "Traffic Splitting" },
+            { "key": "B", "text": "Feature Flags" },
+            { "key": "C", "text": "Shadow Testing" },
+            { "key": "D", "text": "A/B Testing" }
+          ],
+          "answer": "B",
+          "explanation": "Feature Flags (or feature toggles) allow developers to merge and deploy code into production safely without exposing it to users. The 'deployment' (moving binaries) is decoupled from the 'release' (exposing the feature to users), allowing features to be toggled on/off dynamically at runtime.",
+          "reference": "https://cloud.google.com/architecture/devops/devops-tech-feature-flags"
+        },
+        {
+          "id": 38,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "You are setting up a delivery pipeline in Google Cloud Deploy. After the application is deployed to the Staging target, you want to automatically execute a suite of integration tests to ensure the deployment was successful before allowing promotion to Production. How can you automate this within Cloud Deploy?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Enable the 'Verify' phase in your `skaffold.yaml` and Cloud Deploy target definition."
+            },
+            {
+              "key": "B",
+              "text": "Create a Pub/Sub trigger that listens for GKE pod creation events."
+            },
+            {
+              "key": "C",
+              "text": "Use Cloud Monitoring Uptime Checks to advance the pipeline."
+            },
+            {
+              "key": "D",
+              "text": "Write a custom pre-deploy hook for the Production target."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Cloud Deploy natively supports a 'Verify' phase. By configuring `verify: true` on a target and defining the test containers under the `verify` stanza in `skaffold.yaml`, Cloud Deploy will automatically run integration tests against the target environment immediately after the deployment phase completes.",
+          "reference": "https://cloud.google.com/deploy/docs/verify"
+        },
+        {
+          "id": 39,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "foundational",
+          "stem": "To protect against upstream outages and rate limits on public package registries (like Docker Hub or Maven Central), your company wants to cache external dependencies within your Google Cloud organization. Which Artifact Registry feature provides this capability?",
+          "options": [
+            { "key": "A", "text": "Virtual Repositories" },
+            { "key": "B", "text": "Remote Repositories" },
+            { "key": "C", "text": "Standard Repositories" },
+            { "key": "D", "text": "Artifact Analysis" }
+          ],
+          "answer": "B",
+          "explanation": "Remote Repositories in Artifact Registry act as a pull-through cache for external public registries (like Docker Hub, Maven Central, Python npm). When a client requests a package, AR fetches it from the upstream source, caches it, and serves it, protecting you from upstream outages.",
+          "reference": "https://cloud.google.com/artifact-registry/docs/repositories/remote-repo"
+        },
+        {
+          "id": 40,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "foundational",
+          "stem": "You are configuring a Cloud Build trigger connected to a GitHub repository. You want the build to execute ONLY when a developer creates and pushes a Git tag that starts with 'v' (e.g., 'v1.0.0'). How should you configure the trigger event?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Select 'Push to a branch' and use the regex `v.*`."
+            },
+            {
+              "key": "B",
+              "text": "Select 'Push new tag' and use the regex `^v.*`."
+            },
+            {
+              "key": "C",
+              "text": "Select 'Pull Request' and use the regex `^v.*`."
+            },
+            {
+              "key": "D",
+              "text": "Configure the `cloudbuild.yaml` to fail the build if the `$BRANCH_NAME` does not start with 'v'."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Cloud Build triggers can be configured to respond to specific events (Push to branch, Push new tag, Pull Request). To execute a build upon tagging a release, you must select 'Push new tag' and provide a regular expression like `^v.*` to match tags starting with 'v'.",
+          "reference": "https://cloud.google.com/build/docs/automating-builds/create-manage-triggers"
+        },
+        {
+          "id": 41,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "Your security team requires that all container images stored in Artifact Registry are evaluated against a constantly updating database of Common Vulnerabilities and Exposures (CVEs), even weeks after the image was pushed. Which feature should you enable?",
+          "options": [
+            { "key": "A", "text": "Artifact Analysis On-Demand Scanning API" },
+            { "key": "B", "text": "Artifact Analysis Continuous Scanning" },
+            { "key": "C", "text": "Binary Authorization Dry Run" },
+            {
+              "key": "D",
+              "text": "Security Command Center Event Threat Detection"
+            }
+          ],
+          "answer": "B",
+          "explanation": "Container Analysis Continuous Scanning automatically scans new images as they are pushed to Artifact Registry AND continuously monitors existing images for new vulnerabilities as the vulnerability database is updated over time.",
+          "reference": "https://cloud.google.com/container-analysis/docs/container-scanning-overview"
+        },
+        {
+          "id": 42,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "complex",
+          "stem": "You want your Cloud Build pipeline to explicitly fail and abort the deployment if the Artifact Analysis vulnerability scan detects any 'CRITICAL' severity vulnerabilities in the newly built container image. How should you implement this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Enable the 'Fail on Critical' toggle in the Artifact Registry repository settings."
+            },
+            {
+              "key": "B",
+              "text": "Add a custom build step in `cloudbuild.yaml` that calls the Container Analysis API (or a script like `gcloud artifacts docker images scan`), parses the JSON output for CRITICAL CVEs, and exits with a non-zero code if found."
+            },
+            {
+              "key": "C",
+              "text": "Set up a Pub/Sub trigger to intercept the Cloud Build process."
+            },
+            {
+              "key": "D",
+              "text": "Configure Cloud Deploy to reject images with vulnerabilities during the Render phase."
+            }
+          ],
+          "answer": "B",
+          "explanation": "By default, automated vulnerability scanning runs asynchronously and does not block a Cloud Build pipeline. To enforce failure within the CI pipeline itself, you must add an explicit build step that invokes the On-Demand Scanning API or queries the Container Analysis API, evaluates the severity, and uses a non-zero exit code (`exit 1`) to fail the build.",
+          "reference": "https://cloud.google.com/build/docs/securing-builds/scan-images"
+        },
+        {
+          "id": 43,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "foundational",
+          "stem": "Your organization uses Google Cloud Deploy to manage releases. You need to deploy an application to a fleet of on-premises virtual machines, an environment that Cloud Deploy does not support natively (like GKE or Cloud Run). What Cloud Deploy feature makes this possible?",
+          "options": [
+            { "key": "A", "text": "Custom Targets" },
+            { "key": "B", "text": "Anthos Service Mesh" },
+            { "key": "C", "text": "Skaffold Profiles" },
+            { "key": "D", "text": "Deploy Hooks" }
+          ],
+          "answer": "A",
+          "explanation": "Cloud Deploy natively supports GKE, Cloud Run, and Anthos. However, using 'Custom Targets', you can extend Cloud Deploy to deploy to virtually any environment (e.g., on-premises VMs, third-party clouds) by running custom containerized actions defined in Cloud Build.",
+          "reference": "https://cloud.google.com/deploy/docs/custom-targets"
+        },
+        {
+          "id": 44,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "According to best practices for continuous integration and delivery on GKE, how should you handle container images as they move from the Development environment to Staging, and finally to Production?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Rebuild the image from source code at each environment stage to ensure the latest OS patches are included."
+            },
+            {
+              "key": "B",
+              "text": "Build the container image once. Promote the exact same image (referenced by its immutable SHA256 digest) through all environments."
+            },
+            {
+              "key": "C",
+              "text": "Use the `latest` tag for the image and trigger a rolling update in all clusters simultaneously."
+            },
+            {
+              "key": "D",
+              "text": "Tag the image with the environment name (e.g., `app:dev`, `app:prod`) and update the tags iteratively."
+            }
+          ],
+          "answer": "B",
+          "explanation": "A core principle of CI/CD and GitOps is to 'promote, rather than rebuild, container images'. Rebuilding can introduce minor, untested differences across environments. You should build once, test the artifact, and promote that exact artifact (using its immutable digest) to ensure what was tested in Staging is exactly what runs in Prod.",
+          "reference": "https://cloud.google.com/architecture/best-practices-for-building-containers#build_once_deploy_many"
+        },
+        {
+          "id": 45,
+          "section": "Building and implementing CI/CD pipelines",
+          "difficulty": "applied",
+          "stem": "Your application running on GKE requires a sensitive API key to authenticate with an external payment gateway. What is the most secure, Google-recommended pattern for injecting this secret into your application at runtime?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Bake the API key directly into the Dockerfile during the Cloud Build process."
+            },
+            {
+              "key": "B",
+              "text": "Store the secret in Secret Manager and use the Secrets Store CSI driver to mount it as a volume in the GKE pod."
+            },
+            {
+              "key": "C",
+              "text": "Store the API key in the Git repository and map it to a Kubernetes ConfigMap using Skaffold."
+            },
+            {
+              "key": "D",
+              "text": "Pass the secret as plaintext in the Pod's environment variables inside the `deployment.yaml`."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Hardcoding secrets in images, Git, or plaintext environment variables is highly insecure. The recommended approach for GKE is to use Google Cloud Secret Manager integrated with the Kubernetes Secrets Store CSI driver, which dynamically mounts the secret as a volume at runtime, completely decoupling the secret from the code and configuration.",
+          "reference": "https://cloud.google.com/kubernetes-engine/docs/how-to/csi-secrets-store"
+        },
+        {
+          "id": 46,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "applied",
+          "stem": "Your SRE team is managing a user-facing e-commerce application. You want to track the latency of the checkout process. According to SRE best practices, which Service Level Indicator (SLI) formulation is most appropriate?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The average response time of the checkout microservice over a 30-day period."
+            },
+            {
+              "key": "B",
+              "text": "The proportion of valid HTTP GET requests to the checkout service that complete in under 500 milliseconds."
+            },
+            {
+              "key": "C",
+              "text": "The total uptime of the virtual machines running the checkout service."
+            },
+            {
+              "key": "D",
+              "text": "The total number of 5xx HTTP status codes returned by the checkout service per day."
+            }
+          ],
+          "answer": "B",
+          "explanation": "In Google SRE methodology, SLIs are typically expressed as a ratio of 'good events' to 'total valid events'. Option B ('The proportion of valid HTTP requests... that complete in under 500 ms') accurately defines an event-based latency SLI. Averages (Option A) hide long-tail latency outliers and are discouraged.",
+          "reference": "https://cloud.google.com/blog/products/devops-sre/sre-fundamentals-slis-slas-and-slos"
+        },
+        {
+          "id": 47,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "foundational",
+          "stem": "A critical backend service has an agreed Service Level Objective (SLO) of 99.9% availability over a 4-week rolling window. If the service receives exactly 5,000,000 valid requests during this 4-week window, what is the maximum number of failed requests allowed before the Error Budget is exhausted?",
+          "options": [
+            { "key": "A", "text": "50" },
+            { "key": "B", "text": "500" },
+            { "key": "C", "text": "5,000" },
+            { "key": "D", "text": "50,000" }
+          ],
+          "answer": "C",
+          "explanation": "An SLO of 99.9% implies that 0.1% of requests are allowed to fail. This allowed failure threshold is the Error Budget. 0.1% of 5,000,000 requests is 5,000. If more than 5,000 requests fail, the error budget is exhausted.",
+          "reference": "https://sre.google/sre-book/service-level-objectives/"
+        },
+        {
+          "id": 48,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "applied",
+          "stem": "The error budget for your microservice has been completely exhausted due to a series of recent outages. According to SRE best practices and a typical Error Budget Policy, what action should the product development team take next?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Temporarily halt new feature deployments and redirect engineering effort toward reliability fixes until the budget recovers."
+            },
+            {
+              "key": "B",
+              "text": "Lower the SLO target from 99.9% to 99.5% so the service is back within compliance."
+            },
+            {
+              "key": "C",
+              "text": "Continue deploying new features but require QA to perform manual testing on every release."
+            },
+            {
+              "key": "D",
+              "text": "Page the on-call SRE for every subsequent error, regardless of severity."
+            }
+          ],
+          "answer": "A",
+          "explanation": "An Error Budget Policy governs what happens when a budget is exhausted. The standard SRE consequence is to halt feature velocity (freeze non-critical rollouts) and pivot developer time entirely to reliability engineering (fixing tech debt, improving tests) until the rolling error budget replenishes.",
+          "reference": "https://sre.google/workbook/error-budget-policy/"
+        },
+        {
+          "id": 49,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "foundational",
+          "stem": "What is the primary difference between a Service Level Objective (SLO) and a Service Level Agreement (SLA)?",
+          "options": [
+            {
+              "key": "A",
+              "text": "An SLO measures latency, whereas an SLA measures availability."
+            },
+            {
+              "key": "B",
+              "text": "An SLO is an internal target used by engineering teams, while an SLA is a business contract with external customers that involves financial consequences if violated."
+            },
+            {
+              "key": "C",
+              "text": "An SLO is typically lower (more forgiving) than an SLA."
+            },
+            {
+              "key": "D",
+              "text": "An SLA is defined by the SRE team, whereas an SLO is defined by the legal team."
+            }
+          ],
+          "answer": "B",
+          "explanation": "An SLO is an internal goal for service reliability. An SLA is a business agreement with customers that carries consequences (like financial penalties or refunds) if missed. Because you want an internal warning before paying penalties, SLO targets are usually stricter (higher) than SLA targets.",
+          "reference": "https://cloud.google.com/blog/products/devops-sre/sre-fundamentals-slis-slas-and-slos"
+        },
+        {
+          "id": 50,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "applied",
+          "stem": "The SRE team is auditing their daily activities to identify 'toil'. According to Google's definition, which of the following activities is an example of toil?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Writing a design document for a new automated failover system."
+            },
+            {
+              "key": "B",
+              "text": "Participating in a blameless postmortem after a major outage."
+            },
+            {
+              "key": "C",
+              "text": "Manually logging into a server every Tuesday to clear out old temp files because the disk fills up."
+            },
+            {
+              "key": "D",
+              "text": "Reviewing a pull request for a new Terraform module."
+            }
+          ],
+          "answer": "C",
+          "explanation": "Toil is defined by Google SRE as work that is manual, repetitive, automatable, tactical, devoid of enduring value, and scales linearly with service growth. Manually clearing temp files fits this perfectly and should be automated away. Design docs, postmortems, and code reviews are considered 'engineering work' with enduring value.",
+          "reference": "https://sre.google/sre-book/eliminating-toil/"
+        },
+        {
+          "id": 51,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "applied",
+          "stem": "Your organization is adopting SRE principles and defining an Error Budget Policy for a critical payment service. To ensure the policy is effective and enforceable, who are the essential stakeholders that MUST agree to and sign off on this policy?",
+          "options": [
+            { "key": "A", "text": "The SRE Team Lead and the Lead Developer." },
+            {
+              "key": "B",
+              "text": "The Product Owner (Business), the Development Team, and the SRE Team."
+            },
+            {
+              "key": "C",
+              "text": "The Chief Information Security Officer (CISO) and the SRE Team."
+            },
+            {
+              "key": "D",
+              "text": "The external customers and the Legal department."
+            }
+          ],
+          "answer": "B",
+          "explanation": "An Error Budget Policy dictates what happens when reliability goals are missed (e.g., halting feature releases). Because this impacts business velocity, the Product Owner (representing the business/users), the Development Team, and the SRE Team must all mutually agree to the policy. If the business doesn't agree, the policy cannot be enforced.",
+          "reference": "https://sre.google/workbook/error-budget-policy/"
+        },
+        {
+          "id": 52,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "applied",
+          "stem": "You manage a data processing pipeline that aggregates daily e-commerce sales. Business users complain that the dashboard is often outdated. You need to define a Service Level Indicator (SLI) to track this. Which SLI definition best captures the user's experience of 'freshness'?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The average CPU utilization of the worker nodes running the data pipeline."
+            },
+            {
+              "key": "B",
+              "text": "The number of pipeline execution failures per day."
+            },
+            {
+              "key": "C",
+              "text": "The proportion of records read from the dashboard that were updated within the previous 10 minutes."
+            },
+            {
+              "key": "D",
+              "text": "The total bytes processed by the pipeline per second."
+            }
+          ],
+          "answer": "C",
+          "explanation": "For a data pipeline, 'freshness' measures how up-to-date the data is when a user queries it. Option C directly measures the user's requirement (data updated within the last 10 minutes) as a proportion of successful events, which fits the standard SRE event-based SLI model.",
+          "reference": "https://sre.google/workbook/implementing-slos/"
+        },
+        {
+          "id": 53,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "complex",
+          "stem": "Your application is experiencing a massive, unexpected spike in traffic. The backend database is becoming overloaded, causing the frontend web servers to consume all available memory waiting for database connections, ultimately leading to a complete system crash. What SRE design pattern should you implement to prevent this cascading failure?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Load shedding: Configure the frontend servers to drop a percentage of incoming requests and return a 503 Service Unavailable error when backend latency exceeds a threshold."
+            },
+            {
+              "key": "B",
+              "text": "Increase the database connection pool size on the frontend servers."
+            },
+            {
+              "key": "C",
+              "text": "Configure the database to automatically restart when CPU hits 90%."
+            },
+            {
+              "key": "D",
+              "text": "Implement an exponential backoff loop on the frontend servers that retries the database connection infinitely."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Load shedding is a resilience mechanism where a service intentionally drops excess traffic (returning a 503) to preserve its ability to successfully serve the remaining traffic. Increasing connection pools or retrying infinitely exacerbates the overload, leading to cascading failures (the 'thundering herd' problem).",
+          "reference": "https://sre.google/sre-book/handling-overload/"
+        },
+        {
+          "id": 54,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "applied",
+          "stem": "During a severe production outage, an on-call SRE realizes that the automated remediation script has failed. They need to manually access the production database to kill a deadlocked query. However, standard IAM policies deny all manual access to production. What mechanism should be in place to allow this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The SRE should temporarily change the Terraform code to grant themselves the Owner role."
+            },
+            {
+              "key": "B",
+              "text": "A 'Breakglass' mechanism that grants temporary, highly-audited privileged access to resolve the incident."
+            },
+            {
+              "key": "C",
+              "text": "The SRE should use the central CI/CD pipeline's service account key."
+            },
+            {
+              "key": "D",
+              "text": "The SRE should wait for the security team's approval via a standard IT ticketing system."
+            }
+          ],
+          "answer": "B",
+          "explanation": "A Breakglass mechanism provides emergency, temporary access that bypasses normal access controls to resolve critical outages. This access must trigger immediate, high-priority audit alerts and must be reviewed post-incident to ensure it was used appropriately.",
+          "reference": "https://cloud.google.com/architecture/framework/security/admin-access#implement_a_breakglass_process"
+        },
+        {
+          "id": 55,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "foundational",
+          "stem": "According to Google SRE principles, what is the maximum percentage of an SRE's time that should be spent on operational 'toil' (e.g., manual ticket resolution, repetitive tasks)?",
+          "options": [
+            { "key": "A", "text": "0% - Toil must be completely eliminated." },
+            { "key": "B", "text": "10%" },
+            { "key": "C", "text": "50%" },
+            { "key": "D", "text": "75%" }
+          ],
+          "answer": "C",
+          "explanation": "Google SRE dictates a hard limit of 50% for time spent on operational toil. The remaining 50% (or more) must be dedicated to engineering work that produces lasting value, such as automation, architecture improvements, and scaling.",
+          "reference": "https://sre.google/sre-book/eliminating-toil/"
+        },
+        {
+          "id": 56,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "applied",
+          "stem": "Your team is running a microservice on Compute Engine Managed Instance Groups (MIGs). You want to ensure the system can handle sudden spikes in traffic automatically, but you also want to prevent a runaway autoscaling event from exhausting your cloud budget due to a software bug. How should you configure the MIG?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Scale based on HTTP Load Balancing capacity, but set a strict 'Maximum number of instances' constraint."
+            },
+            {
+              "key": "B",
+              "text": "Scale based on CPU utilization and disable the 'Scale In' control."
+            },
+            {
+              "key": "C",
+              "text": "Write a custom Cloud Function to manually add instances when CPU exceeds 80%."
+            },
+            {
+              "key": "D",
+              "text": "Set the minimum and maximum instance limits to the same number."
+            }
+          ],
+          "answer": "A",
+          "explanation": "To balance reliability with cost control, you should configure autoscaling based on a relevant metric (like load balancing capacity or CPU) but ALWAYS set a hard upper bound ('Maximum instances'). This constraint acts as a safeguard against bugs (like infinite retry loops) triggering unlimited scale-out and massive bills.",
+          "reference": "https://cloud.google.com/compute/docs/autoscaler"
+        },
+        {
+          "id": 57,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "applied",
+          "stem": "A deployment error has caused your primary API service in the `us-central1` region to start returning 500 errors. You use an External Global Application Load Balancer to route traffic. What is the fastest and safest way to mitigate the impact on users while you investigate the root cause?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Roll back the database schema in `us-central1`."
+            },
+            {
+              "key": "B",
+              "text": "Drain the traffic from the `us-central1` backend service, allowing the Global Load Balancer to automatically redirect traffic to healthy instances in `us-east1`."
+            },
+            {
+              "key": "C",
+              "text": "Delete the instances in `us-central1` and rely on the Managed Instance Group to recreate them."
+            },
+            {
+              "key": "D",
+              "text": "Update your DNS records to point directly to the `us-east1` region's IP addresses."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Traffic draining (or redirecting) is the fastest mitigation strategy. By marking the backend service in `us-central1` as unhealthy or draining it, the Global Load Balancer instantly routes all new requests to the nearest healthy region (e.g., `us-east1`). DNS updates take too long due to TTL propagation.",
+          "reference": "https://sre.google/sre-book/load-balancing-datacenter/"
+        },
+        {
+          "id": 58,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "foundational",
+          "stem": "Your team is conducting a postmortem after a major incident. During the review, an engineer points out that a specific team member executed the wrong command, causing the outage. How should this be handled according to SRE postmortem culture?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Document the team member's name in the postmortem to enforce accountability."
+            },
+            {
+              "key": "B",
+              "text": "Focus the postmortem on the systemic vulnerabilities that allowed the wrong command to be executed, rather than blaming the individual."
+            },
+            {
+              "key": "C",
+              "text": "Cancel the postmortem, as human error is inevitable and cannot be engineered against."
+            },
+            {
+              "key": "D",
+              "text": "Assign the team member a low-priority action item as a consequence."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Blameless postmortems assume that everyone involved had good intentions. If a human error caused an outage, the system was poorly designed because it allowed that error to occur. The focus must be on improving the tooling, safeguards, and processes (the system), not punishing the individual.",
+          "reference": "https://sre.google/sre-book/postmortem-culture/"
+        },
+        {
+          "id": 59,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "foundational",
+          "stem": "During a massive, multi-team incident response, an Incident Commander (IC) is appointed. What is the primary responsibility of the Incident Commander?",
+          "options": [
+            {
+              "key": "A",
+              "text": "To investigate the logs and find the root cause of the incident."
+            },
+            {
+              "key": "B",
+              "text": "To communicate updates to external customers and the press."
+            },
+            { "key": "C", "text": "To write the postmortem document." },
+            {
+              "key": "D",
+              "text": "To coordinate the response effort, delegate tasks, and maintain a high-level view of the incident."
+            }
+          ],
+          "answer": "D",
+          "explanation": "In the Incident Command System (ICS), the Incident Commander holds the high-level state, delegates tasks, and coordinates the response. They should NOT be diving into logs or debugging (that is the Operations Lead's job), nor handling external comms (that is the Communications Lead's job).",
+          "reference": "https://sre.google/sre-book/managing-incidents/"
+        },
+        {
+          "id": 60,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "complex",
+          "stem": "Your service has consistently achieved 99.99% availability over the last six months. However, your agreed SLO is only 99.9%. According to SRE principles regarding error budgets, what is an appropriate way to utilize this excess reliability?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Increase the SLO target to 99.99% permanently to match the recent performance."
+            },
+            {
+              "key": "B",
+              "text": "Reduce the size of the engineering team since the system is stable."
+            },
+            {
+              "key": "C",
+              "text": "Increase the velocity of feature releases, run chaos engineering experiments, or perform risky infrastructure migrations."
+            },
+            {
+              "key": "D",
+              "text": "Ignore the excess budget, as having a surplus is always the primary goal."
+            }
+          ],
+          "answer": "C",
+          "explanation": "An error budget is meant to be spent. If a service is performing significantly better than its SLO, it indicates the team is being too conservative. SRE encourages using the excess budget to increase feature velocity, test resilience (chaos engineering), or implement structural changes that carry some risk.",
+          "reference": "https://sre.google/sre-book/embracing-risk/"
+        },
+        {
+          "id": 61,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "applied",
+          "stem": "You are deciding where to measure a latency SLI for a web application. You can measure it at the application server logs, at the Google Cloud External Load Balancer, or using client-side JavaScript telemetry. Why might you choose the Load Balancer over the application server?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The Load Balancer captures the exact rendering time in the user's browser."
+            },
+            {
+              "key": "B",
+              "text": "The Load Balancer includes network routing delays within Google Cloud and captures requests that fail before reaching the application server."
+            },
+            {
+              "key": "C",
+              "text": "The application server logs are not accessible to Cloud Monitoring."
+            },
+            {
+              "key": "D",
+              "text": "The Load Balancer uses less storage space for metrics."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Measuring SLIs as close to the user as possible provides a more accurate representation of the user experience. The Load Balancer captures latency added by the proxy and requests that fail (e.g., 502 Bad Gateway) before ever hitting the backend application, which server logs would completely miss.",
+          "reference": "https://sre.google/workbook/implementing-slos/"
+        },
+        {
+          "id": 62,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "complex",
+          "stem": "Your mobile game backend requires a very strict latency SLO (99% of requests < 100ms) for gameplay API calls. However, user profile picture uploads can safely take up to 2 seconds. How should you design your SLOs to avoid constantly burning your error budget on profile uploads?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Set a global SLO of 2 seconds for all requests to ensure compliance."
+            },
+            {
+              "key": "B",
+              "text": "Use bucketing: Create separate SLI definitions for 'Gameplay APIs' and 'Background Uploads' and apply different SLO targets to each."
+            },
+            {
+              "key": "C",
+              "text": "Exclude profile uploads from monitoring entirely."
+            },
+            {
+              "key": "D",
+              "text": "Scale up the backend infrastructure until profile uploads also complete in under 100ms."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Not all requests are equal. The SRE Workbook recommends 'bucketing' request types (e.g., CRITICAL, HIGH_FAST, HIGH_SLOW, LOW) and applying different availability and latency SLOs to each. This prevents non-critical, slow operations from artificially burning the error budget of critical, fast operations.",
+          "reference": "https://sre.google/workbook/alerting-on-slos/"
+        },
+        {
+          "id": 63,
+          "section": "Applying site reliability engineering practices",
+          "difficulty": "foundational",
+          "stem": "In postmortem documentation, which characteristic is essential for a good Action Item?",
+          "options": [
+            {
+              "key": "A",
+              "text": "It should assign blame to the specific developer involved."
+            },
+            {
+              "key": "B",
+              "text": "It should be vague to allow maximum flexibility in implementation."
+            },
+            {
+              "key": "C",
+              "text": "It should be actionable, have a clear owner, a defined priority, and a link to a tracking bug."
+            },
+            {
+              "key": "D",
+              "text": "It should always be implemented within 24 hours of the outage."
+            }
+          ],
+          "answer": "C",
+          "explanation": "Action items in a postmortem must be concrete and trackable to ensure they are actually completed. A good action item has an explicit owner, a priority (e.g., P0, P1), and is tracked in an issue management system. Vague or unassigned action items are generally ignored.",
+          "reference": "https://sre.google/workbook/postmortem-culture/"
+        },
+        {
+          "id": 64,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "Your company's compliance department requires that all Cloud Audit Logs (Admin Activity and Data Access) be retained for 7 years. Because these logs contain vast amounts of data, you must optimize for the lowest long-term storage cost. How should you configure log routing?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create a Log Sink that routes the logs to a Cloud Storage bucket, and configure an Object Lifecycle rule to transition objects to Archive storage class."
+            },
+            {
+              "key": "B",
+              "text": "Increase the retention period of the `_Default` log bucket in Cloud Logging to 2555 days."
+            },
+            {
+              "key": "C",
+              "text": "Create a Log Sink that routes the logs to a BigQuery dataset with partitioning enabled."
+            },
+            {
+              "key": "D",
+              "text": "Route the logs to a Pub/Sub topic and use a Cloud Function to compress and email them to the compliance team."
+            }
+          ],
+          "answer": "A",
+          "explanation": "For long-term compliance retention (years) where the data is rarely queried, Cloud Storage (specifically the Archive storage class) provides the lowest cost per GB. A Log Sink routing to GCS coupled with Object Lifecycle management is the standard pattern for this requirement.",
+          "reference": "https://cloud.google.com/logging/docs/routing/overview"
+        },
+        {
+          "id": 65,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "Your application inadvertently logs sensitive Personally Identifiable Information (PII), such as credit card numbers, to Cloud Logging. You must prevent this data from being visible in the Logs Explorer or exported to BigQuery. What feature should you implement?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create an Exclusion Filter in the Log Router to completely drop logs containing PII."
+            },
+            {
+              "key": "B",
+              "text": "Use Cloud Logging field-level access control to hide the `jsonPayload`."
+            },
+            {
+              "key": "C",
+              "text": "Configure Sensitive Data Protection (Cloud DLP) integration with Cloud Logging to redact sensitive fields before they are stored."
+            },
+            {
+              "key": "D",
+              "text": "Modify the application code to base64 encode the logs."
+            }
+          ],
+          "answer": "C",
+          "explanation": "Cloud Logging integrates with Sensitive Data Protection (Cloud DLP) to automatically discover, classify, and redact sensitive information (like PII/PHI) from log entries in real-time, replacing the sensitive strings with masks (e.g., `[CREDIT_CARD_NUMBER]`) before the logs are written to storage.",
+          "reference": "https://cloud.google.com/logging/docs/routing/managed-identities#sdp"
+        },
+        {
+          "id": 66,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "complex",
+          "stem": "Your on-call SREs are complaining about alert fatigue. They currently receive an alert whenever CPU utilization hits 80% on any node, but this rarely impacts the user experience. According to SRE practices, how should you redesign your alerting strategy?",
+          "options": [
+            { "key": "A", "text": "Raise the CPU alert threshold to 95%." },
+            {
+              "key": "B",
+              "text": "Alert only when the service's SLO Error Budget is being consumed at a significantly elevated rate (e.g., a high 'burn rate')."
+            },
+            {
+              "key": "C",
+              "text": "Disable all alerts and rely entirely on synthetic uptime checks."
+            },
+            {
+              "key": "D",
+              "text": "Configure the alerts to page only during business hours."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Alerting on symptoms (customer pain) rather than causes (high CPU) is a core SRE principle. Multi-window, multi-burn-rate alerting notifies engineers only when the error budget is draining so fast that it threatens the overall SLO, drastically reducing noise and alert fatigue.",
+          "reference": "https://sre.google/workbook/alerting-on-slos/"
+        },
+        {
+          "id": 67,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "Your microservices architecture consists of an API Gateway, an Authentication Service, and a Database Service. A user reports that logging in is slow. To troubleshoot, you need to visualize the exact latency contribution of each microservice for a single user request. Which tool provides this visualization?",
+          "options": [
+            { "key": "A", "text": "Cloud Profiler" },
+            { "key": "B", "text": "Cloud Trace" },
+            { "key": "C", "text": "Cloud Monitoring Metrics Explorer" },
+            { "key": "D", "text": "Log-based metrics" }
+          ],
+          "answer": "B",
+          "explanation": "Cloud Trace is a distributed tracing system. It collects latency data from applications and displays it in a trace waterfall graph. This allows you to inspect a single request traversing multiple microservices and immediately see which specific 'span' (service call) is causing the bottleneck.",
+          "reference": "https://cloud.google.com/trace/docs/overview"
+        },
+        {
+          "id": 68,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "Your legacy application writes a specific error string `CRITICAL_PAYMENT_FAILURE` to stdout, which is ingested into Cloud Logging. The application cannot export native metrics. How can you trigger an alert when this specific error occurs?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create a custom Log-based Metric in Cloud Logging that counts occurrences of the string, and create an Alerting Policy in Cloud Monitoring based on that metric."
+            },
+            {
+              "key": "B",
+              "text": "Write a Cloud Function that streams all logs and sends an email if the string is found."
+            },
+            {
+              "key": "C",
+              "text": "Use Cloud Trace to search for the string and trigger a webhook."
+            },
+            {
+              "key": "D",
+              "text": "Configure a Log Sink to Pub/Sub and attach an Alerting Policy directly to the Pub/Sub topic."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Log-based metrics allow you to define a filter in Cloud Logging (e.g., matching a specific text payload). Google Cloud automatically counts the occurrences of logs matching that filter and exposes it as a metric in Cloud Monitoring, which you can then use to trigger standard Alerting Policies.",
+          "reference": "https://cloud.google.com/logging/docs/logs-based-metrics"
+        },
+        {
+          "id": 69,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "foundational",
+          "stem": "You want to proactively verify that your global load balancer and frontend web application are reachable from users in Europe, Asia, and North America. You also want to verify that the application returns a HTTP 200 within 5 seconds. Which feature should you configure?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Synthetic Monitors / Uptime Checks in Cloud Monitoring"
+            },
+            { "key": "B", "text": "Performance dashboards in Cloud Profiler" },
+            { "key": "C", "text": "VPC Flow Logs" },
+            { "key": "D", "text": "Service Level Objectives in Cloud Trace" }
+          ],
+          "answer": "A",
+          "explanation": "Uptime checks (also called synthetic monitors) probe your application from multiple global locations at regular intervals. They verify that endpoints are accessible, respond with the expected HTTP status code, and return within a specified latency threshold, acting as an excellent black-box monitoring tool.",
+          "reference": "https://cloud.google.com/monitoring/uptime-checks"
+        },
+        {
+          "id": 70,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "Your team is migrating from an on-premises Kubernetes cluster to GKE. They have heavily invested in Prometheus for monitoring and have hundreds of complex PromQL queries and Grafana dashboards. They want a fully managed solution in Google Cloud without rewriting their queries. What should you recommend?",
+          "options": [
+            { "key": "A", "text": "Cloud Monitoring default GKE dashboard." },
+            {
+              "key": "B",
+              "text": "Google Cloud Managed Service for Prometheus"
+            },
+            {
+              "key": "C",
+              "text": "Exporting all Prometheus metrics to BigQuery via Log Router."
+            },
+            {
+              "key": "D",
+              "text": "Installing Ops Agent on the GKE cluster nodes."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Google Cloud Managed Service for Prometheus is a fully managed, drop-in replacement for Prometheus. It supports PromQL directly, meaning existing Grafana dashboards and Prometheus alerting rules work seamlessly without rewriting them, while Google handles the scaling and storage of the metrics.",
+          "reference": "https://cloud.google.com/managed-prometheus"
+        },
+        {
+          "id": 71,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "complex",
+          "stem": "A developer deploys a new microservice to GKE, but the Pod immediately enters a `CrashLoopBackOff` state. You inspect the logs via Cloud Logging, but no application logs were emitted before the crash. What is the most effective next step to troubleshoot the root cause?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Run `kubectl describe pod <pod-name>` to check for cluster events like failing readiness probes, missing secrets, or OOMKilled errors."
+            },
+            {
+              "key": "B",
+              "text": "Check Cloud Trace for the request latency."
+            },
+            { "key": "C", "text": "Restart the entire GKE node pool." },
+            {
+              "key": "D",
+              "text": "Enable Cloud Profiler to analyze the application's heap memory usage."
+            }
+          ],
+          "answer": "A",
+          "explanation": "When a Pod fails immediately (CrashLoopBackOff) without writing application logs, the issue is usually at the Kubernetes orchestration layer. Running `kubectl describe pod` reveals critical Kubernetes events, such as ImagePullBackOff, failing liveness/readiness probes, missing ConfigMaps, or the container exiting due to Out Of Memory (OOMKilled).",
+          "reference": "https://cloud.google.com/kubernetes-engine/docs/troubleshooting#crashloopbackoff"
+        },
+        {
+          "id": 72,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "Your Cloud Logging bill has spiked unexpectedly. Investigation shows that the `_Default` log bucket is filled with millions of HTTP 200 health check logs from the Google Cloud Load Balancer, which are not needed for day-to-day operations. How should you optimize costs without losing other valuable logs?",
+          "options": [
+            { "key": "A", "text": "Disable the `_Default` Log Sink entirely." },
+            {
+              "key": "B",
+              "text": "Create an Exclusion Filter on the `_Default` Log Sink that matches the health check user agent and status code 200."
+            },
+            {
+              "key": "C",
+              "text": "Decrease the retention period of the `_Default` bucket to 1 day."
+            },
+            {
+              "key": "D",
+              "text": "Change the Load Balancer configuration to use TCP health checks instead of HTTP."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Exclusion filters allow you to discard specific, high-volume, low-value log entries (like successful health checks) at the Log Router level before they are ingested into Cloud Logging storage. This effectively reduces your logging bill while keeping all other logs intact.",
+          "reference": "https://cloud.google.com/logging/docs/routing/overview#exclusions"
+        },
+        {
+          "id": 73,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "foundational",
+          "stem": "You are deploying a fleet of Compute Engine virtual machines (VMs). You want to collect both system-level metrics (CPU, memory, disk I/O) and standard application logs (syslog, specific file paths) using a single, Google-recommended agent. Which agent should you install?",
+          "options": [
+            { "key": "A", "text": "Cloud Logging agent (Fluentd)" },
+            { "key": "B", "text": "Cloud Monitoring agent (collectd)" },
+            { "key": "C", "text": "Ops Agent" },
+            { "key": "D", "text": "OpenTelemetry Collector" }
+          ],
+          "answer": "C",
+          "explanation": "The Ops Agent is the primary, unified telemetry agent for Compute Engine. It combines logging and metrics collection into a single agent, replacing the older, separate Cloud Logging (Fluentd) and Cloud Monitoring (collectd) agents.",
+          "reference": "https://cloud.google.com/stackdriver/docs/solutions/agents/ops-agent"
+        },
+        {
+          "id": 74,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "complex",
+          "stem": "You are troubleshooting a latency issue. You are viewing a slow request in Cloud Trace and want to instantly see the specific application logs associated with that exact request without manually searching. How do you correlate logs and traces in Google Cloud?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Format your application logs as structured JSON and ensure they include the `logging.googleapis.com/trace` field populated with the current Trace ID."
+            },
+            {
+              "key": "B",
+              "text": "Enable VPC Flow Logs on the subnets where the application resides."
+            },
+            {
+              "key": "C",
+              "text": "Install the Ops Agent with the `enable_trace_correlation: true` flag."
+            },
+            {
+              "key": "D",
+              "text": "Query BigQuery by joining the Cloud Logging export table with the Cloud Trace export table."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Trace-log correlation allows you to view logs directly within the Trace interface. To achieve this, the application must write structured JSON logs and explicitly inject the Trace ID into the special `logging.googleapis.com/trace` field. Google Cloud operations suite automatically links them in the UI.",
+          "reference": "https://cloud.google.com/trace/docs/trace-log-integration"
+        },
+        {
+          "id": 75,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "A CI/CD pipeline executing in Cloud Deploy is failing during the 'deploy' phase. The pipeline targets a private GKE cluster. The error message indicates an IAM permission denial. Where should you look FIRST to find the exact permission error and identity being used?",
+          "options": [
+            {
+              "key": "A",
+              "text": "The GKE control plane Audit Logs in Cloud Logging."
+            },
+            {
+              "key": "B",
+              "text": "The Cloud Build execution logs linked from the Cloud Deploy rollout."
+            },
+            { "key": "C", "text": "The `skaffold.yaml` configuration file." },
+            { "key": "D", "text": "Security Command Center." }
+          ],
+          "answer": "B",
+          "explanation": "Google Cloud Deploy uses Cloud Build as the execution engine for its render and deploy operations. When a deployment fails due to permissions (e.g., the Cloud Deploy execution service account lacks GKE developer roles), the exact error and the identity attempting the action are captured in the Cloud Build execution logs associated with that rollout step.",
+          "reference": "https://cloud.google.com/deploy/docs/troubleshooting#deploy_fails"
+        },
+        {
+          "id": 76,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "Your company uses a third-party Security Information and Event Management (SIEM) tool. Security policies mandate that all Google Cloud network firewalls logs be forwarded to this SIEM tool in near real-time. How should you architect this integration?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create a Log Sink to export the logs to Cloud Storage, and have the SIEM tool poll the bucket daily."
+            },
+            {
+              "key": "B",
+              "text": "Create a Log Sink to export the logs to a Pub/Sub topic, and configure the SIEM tool as a subscriber to that topic."
+            },
+            {
+              "key": "C",
+              "text": "Configure Cloud Monitoring to send Webhook alerts to the SIEM whenever a firewall rule changes."
+            },
+            {
+              "key": "D",
+              "text": "Export logs to BigQuery and use a scheduled SQL query to push data to the SIEM via API."
+            }
+          ],
+          "answer": "B",
+          "explanation": "For real-time or near real-time log ingestion into third-party SIEMs (like Splunk, Datadog, or QRadar), the standard and most scalable pattern is to create a Log Router Sink that targets a Cloud Pub/Sub topic. The SIEM tool then acts as a subscriber to consume the streaming logs.",
+          "reference": "https://cloud.google.com/architecture/exporting-stackdriver-logging-for-security-and-access-analytics"
+        },
+        {
+          "id": 77,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "complex",
+          "stem": "Your custom Node.js application deployed on Cloud Run is printing error stack traces to `stdout`, which appear in Cloud Logging. However, these errors are not automatically grouped or visible in the Google Cloud Error Reporting interface. How do you resolve this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Upgrade the Cloud Run instance to use 2 CPUs so Error Reporting can parse the logs."
+            },
+            {
+              "key": "B",
+              "text": "Modify the application to log structured JSON and include the `@type` field set to `type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent`."
+            },
+            {
+              "key": "C",
+              "text": "Create an Alerting Policy in Cloud Monitoring for logs containing the word 'Error'."
+            },
+            {
+              "key": "D",
+              "text": "Switch the Log Router destination from the `_Default` bucket to Error Reporting."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Error Reporting automatically groups exceptions if they are properly formatted. For custom applications writing to `stdout`, logs must be written as structured JSON. To force Error Reporting to process it correctly, the payload must either contain a recognized stack trace format or explicitly use the `ReportedErrorEvent` special `@type` field.",
+          "reference": "https://cloud.google.com/error-reporting/docs/formatting-error-messages"
+        },
+        {
+          "id": 78,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "Your SRE team receives numerous pager alerts at night for 'High Memory Usage', but the memory spikes usually subside within 30 seconds and the application recovers naturally. This causes alert fatigue. Which configuration adjustment in Cloud Monitoring will best solve this 'flapping' alert?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Increase the 'Duration' window (e.g., to 5 minutes) in the Alerting Policy condition so the threshold must be sustained before alerting."
+            },
+            {
+              "key": "B",
+              "text": "Lower the memory threshold so the alert triggers earlier, before the spike peaks."
+            },
+            {
+              "key": "C",
+              "text": "Change the notification channel to email instead of SMS."
+            },
+            {
+              "key": "D",
+              "text": "Mute the alert during nighttime hours using a maintenance window."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Transient spikes that resolve themselves without impact cause 'flapping' alerts. By increasing the condition's Duration window (e.g., 'Condition is met for 5 minutes'), you force the monitoring system to ensure the problem is sustained, thereby reducing false positives and alert fatigue.",
+          "reference": "https://cloud.google.com/monitoring/alerts/concepts-conditions#duration"
+        },
+        {
+          "id": 79,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "complex",
+          "stem": "Your distributed microservice application uses OpenTelemetry to send spans to Cloud Trace. You notice that during high traffic events, some critical requests do not appear in the Cloud Trace UI, making it hard to debug specific failures. What is the most likely cause?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Cloud Trace cannot process spans during high traffic and automatically drops them."
+            },
+            {
+              "key": "B",
+              "text": "The OpenTelemetry SDK is configured with a low sampling probability (e.g., 0.1%), causing it to discard the majority of traces to save overhead."
+            },
+            {
+              "key": "C",
+              "text": "You must enable VPC Flow Logs to trace inter-service communication."
+            },
+            {
+              "key": "D",
+              "text": "The Ops Agent needs to be restarted on the GKE nodes."
+            }
+          ],
+          "answer": "B",
+          "explanation": "In distributed tracing, 'sampling' is used to reduce the performance overhead and storage costs. If the OpenTelemetry SDK is set to sample only a fraction of requests (e.g., 1 in 1000), specific requests may not be recorded. To fix this, you must adjust the sampling strategy (e.g., head-based or tail-based sampling).",
+          "reference": "https://cloud.google.com/trace/docs/setup"
+        },
+        {
+          "id": 80,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "foundational",
+          "stem": "You are auditing a GKE cluster to investigate why a deployment failed. You suspect that a Kubernetes admission controller webhook rejected the deployment, but you cannot find the logs for the Kubernetes API server in Cloud Logging. Why?",
+          "options": [
+            {
+              "key": "A",
+              "text": "You need to SSH into the GKE master node and view `/var/log/kube-apiserver.log`."
+            },
+            {
+              "key": "B",
+              "text": "Control Plane Audit Logs (for the API server, scheduler, and controller manager) are disabled by default and must be explicitly enabled in the GKE cluster settings."
+            },
+            {
+              "key": "C",
+              "text": "The logs are stored in the `_Required` log bucket, which is only accessible by Google Support."
+            },
+            {
+              "key": "D",
+              "text": "GKE does not support logging for the Kubernetes API server."
+            }
+          ],
+          "answer": "B",
+          "explanation": "In GKE, the control plane is managed by Google. By default, logs for control plane components (API server, scheduler, controller manager) are not sent to Cloud Logging to save costs. You must explicitly enable GKE Control Plane Audit Logging to view admission controller rejections and API server activity.",
+          "reference": "https://cloud.google.com/kubernetes-engine/docs/how-to/control-plane-logs"
+        },
+        {
+          "id": 81,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "A security incident has occurred where confidential files were downloaded from a Cloud Storage bucket. You check Cloud Audit Logs but only see 'Admin Activity' logs showing when the bucket was created, not who downloaded the files. Why are the download events missing?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Data Access audit logs are disabled by default because they can be quite large. They must be explicitly enabled for Cloud Storage."
+            },
+            {
+              "key": "B",
+              "text": "Cloud Storage does not support tracking object-level reads."
+            },
+            {
+              "key": "C",
+              "text": "The logs are delayed and typically take 24 hours to appear in Cloud Logging."
+            },
+            {
+              "key": "D",
+              "text": "The attacker deleted the logs using the `gcloud logging rm` command."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Cloud Audit Logs consist of Admin Activity (always on, tracks metadata/config changes) and Data Access logs (tracks reading/writing user-provided data). Because Data Access logs can generate massive volume and costs (e.g., logging every GCS read), they are disabled by default and must be explicitly enabled.",
+          "reference": "https://cloud.google.com/logging/docs/audit#data-access"
+        },
+        {
+          "id": 82,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "complex",
+          "stem": "Your development team creates a custom metric in Cloud Monitoring to track the number of processed transactions. They include a label for the `user_id` of the customer who made the transaction. Suddenly, Cloud Monitoring API calls start failing with 'Too many time series' errors, and your billing skyrockets. What is the problem?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Cloud Monitoring cannot accept custom metrics from applications outside of Compute Engine."
+            },
+            {
+              "key": "B",
+              "text": "The metric payload exceeded the 1MB limit for custom metrics."
+            },
+            {
+              "key": "C",
+              "text": "Using `user_id` as a label creates 'high cardinality'. Cloud Monitoring generates a unique time series for every unique label combination, overwhelming the system."
+            },
+            {
+              "key": "D",
+              "text": "The developer used the wrong authentication scope when initializing the Cloud Monitoring client."
+            }
+          ],
+          "answer": "C",
+          "explanation": "High cardinality is a classic monitoring anti-pattern. If you use an unbounded or massive set of values (like `user_id`, `email`, or `session_id`) as a metric label, Cloud Monitoring creates a new, distinct time series for every single user. This exhausts quotas and balloons costs. Metrics should aggregate data, not track individual events.",
+          "reference": "https://cloud.google.com/monitoring/custom-metrics#cardinality"
+        },
+        {
+          "id": 83,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "You want to configure Cloud Monitoring Alerting Policies so that critical (P1) alerts page the on-call engineer via PagerDuty immediately, but non-critical (P3) alerts merely send an email to the team's inbox. How do you configure this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Create a single Alerting Policy and use the 'Severity Override' toggle."
+            },
+            {
+              "key": "B",
+              "text": "Create two separate Alerting Policies. Attach a PagerDuty Notification Channel to the P1 policy, and an Email Notification Channel to the P3 policy."
+            },
+            {
+              "key": "C",
+              "text": "Route all alerts to Pub/Sub and write a custom Cloud Function to parse the severity and dispatch to PagerDuty or email."
+            },
+            {
+              "key": "D",
+              "text": "Use Cloud Trace to classify the alerts and send them to the appropriate endpoint."
+            }
+          ],
+          "answer": "B",
+          "explanation": "In Cloud Monitoring, routing based on severity is achieved by creating distinct Alerting Policies for different conditions. Each policy can be mapped to different Notification Channels (e.g., PagerDuty, Slack, Email, SMS).",
+          "reference": "https://cloud.google.com/monitoring/support/notification-options"
+        },
+        {
+          "id": 84,
+          "section": "Implementing observability practices and troubleshooting",
+          "difficulty": "applied",
+          "stem": "Your company runs a complex Single Page Application (SPA). A standard HTTP Uptime Check validates that the web server returns an HTTP 200, but it cannot verify if the JavaScript framework actually loads the login form. How can you proactively monitor the rendering and functionality of the SPA?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Use a standard TCP Uptime Check instead of HTTP."
+            },
+            {
+              "key": "B",
+              "text": "Create a Custom Synthetic Monitor using Cloud Functions/Cloud Run to execute a Puppeteer/Node.js script that emulates user clicks and DOM validation."
+            },
+            {
+              "key": "C",
+              "text": "Enable VPC Flow Logs to trace the JavaScript bundles."
+            },
+            {
+              "key": "D",
+              "text": "Use Cloud Profiler to trace the client-side JavaScript execution."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Standard Uptime checks are simple black-box network probes. For complex browser interactions (like verifying DOM elements in a React/Angular app, or simulating a login flow), Google Cloud offers Custom Synthetic Monitors, which run custom Node.js (Puppeteer/Playwright) scripts to emulate real user behavior.",
+          "reference": "https://cloud.google.com/monitoring/uptime-checks/synthetic-monitors"
+        },
+        {
+          "id": 85,
+          "section": "Optimizing performance and cost",
+          "difficulty": "applied",
+          "stem": "Your production Java application deployed on GKE runs smoothly after startup but gradually consumes more and more RAM over a period of 48 hours until it crashes with an OutOfMemory (OOM) error. Which tool is specifically designed to help you pinpoint the exact line of code causing this memory leak?",
+          "options": [
+            { "key": "A", "text": "Cloud Trace" },
+            { "key": "B", "text": "Cloud Profiler" },
+            { "key": "C", "text": "Cloud Monitoring Metrics Explorer" },
+            { "key": "D", "text": "Error Reporting" }
+          ],
+          "answer": "B",
+          "explanation": "Cloud Profiler is a continuous profiling tool that analyzes CPU utilization and memory allocation (heap) down to the function/line of code. By examining the heap profile over time, you can see exactly which functions are allocating memory that is never garbage collected, pinpointing the leak.",
+          "reference": "https://cloud.google.com/profiler/docs/concepts-profiling"
+        },
+        {
+          "id": 86,
+          "section": "Optimizing performance and cost",
+          "difficulty": "foundational",
+          "stem": "Your data science team runs highly parallelized, fault-tolerant batch rendering jobs on GKE. These jobs take a few hours to complete and can be safely interrupted and restarted without data loss. Which Compute Engine feature will drastically optimize the compute cost for these workloads?",
+          "options": [
+            { "key": "A", "text": "Committed Use Discounts" },
+            { "key": "B", "text": "Spot VMs (Preemptible VMs)" },
+            { "key": "C", "text": "Sole-tenant nodes" },
+            { "key": "D", "text": "E2 micro instances" }
+          ],
+          "answer": "B",
+          "explanation": "Spot VMs (formerly Preemptible VMs) offer massive discounts (up to 91% off) compared to standard VMs. They are ideal for fault-tolerant, stateless, and batch workloads because Google Cloud can preempt (terminate) them at any time if it needs the capacity back.",
+          "reference": "https://cloud.google.com/compute/docs/instances/spot"
+        },
+        {
+          "id": 87,
+          "section": "Optimizing performance and cost",
+          "difficulty": "applied",
+          "stem": "Your company has a highly predictable, baseline workload of 1,000 vCPUs and 4,000 GB of RAM running 24/7/365 to support a legacy monolithic application. You expect this architecture to remain unchanged for the next three years. What is the most effective way to optimize the billing for this specific workload?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Purchase 3-year Committed Use Discounts (CUDs)."
+            },
+            { "key": "B", "text": "Rely on Sustained Use Discounts (SUDs)." },
+            { "key": "C", "text": "Migrate the application to Spot VMs." },
+            {
+              "key": "D",
+              "text": "Use the Custom Machine Type feature to reduce CPU allocations."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Committed Use Discounts (CUDs) provide steep discounts (up to 57% or 70%) in exchange for a commitment to pay for a specific amount of vCPUs and memory for a 1-year or 3-year term. It is the best choice for predictable, baseline workloads that run 24/7.",
+          "reference": "https://cloud.google.com/compute/docs/instances/signing-up-committed-use-discounts"
+        },
+        {
+          "id": 88,
+          "section": "Optimizing performance and cost",
+          "difficulty": "foundational",
+          "stem": "You are deploying a web application intended strictly for users in the European Union. You want to optimize networking costs. Google's default network tier routes traffic over Google's premium global backbone, which is more expensive. Which network tier should you choose to lower costs?",
+          "options": [
+            { "key": "A", "text": "Premium Tier" },
+            { "key": "B", "text": "Standard Tier" },
+            { "key": "C", "text": "Internal Tier" },
+            { "key": "D", "text": "Global Tier" }
+          ],
+          "answer": "B",
+          "explanation": "Network Service Tiers allow you to optimize cost vs. performance. Standard Tier delivers outbound traffic from GCP over the public internet (transit ISPs) rather than Google's private global fiber network. It is cheaper and suitable for applications where latency isn't ultra-critical or users are in a single geographic region.",
+          "reference": "https://cloud.google.com/network-tiers/docs/overview"
+        },
+        {
+          "id": 89,
+          "section": "Optimizing performance and cost",
+          "difficulty": "complex",
+          "stem": "Your GKE cluster runs web applications that experience heavy traffic during the day and minimal traffic at night. Currently, you pay for 50 nodes 24/7. To optimize costs, you want the cluster to automatically scale down the number of Pods at night, and then scale down the physical nodes when they are no longer needed. Which two GKE features must be enabled?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Horizontal Pod Autoscaler (HPA) and Cluster Autoscaler"
+            },
+            {
+              "key": "B",
+              "text": "Vertical Pod Autoscaler (VPA) and Node Auto-Provisioning (NAP)"
+            },
+            { "key": "C", "text": "Cluster Autoscaler and Spot VMs" },
+            {
+              "key": "D",
+              "text": "Horizontal Pod Autoscaler (HPA) and Load Balancing"
+            }
+          ],
+          "answer": "A",
+          "explanation": "The Horizontal Pod Autoscaler (HPA) scales the number of Pods based on metrics like CPU or custom metrics. When HPA scales down the Pods at night, the physical nodes become underutilized. The Cluster Autoscaler then recognizes the idle capacity and terminates the unneeded nodes, saving money.",
+          "reference": "https://cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler"
+        },
+        {
+          "id": 90,
+          "section": "Optimizing performance and cost",
+          "difficulty": "applied",
+          "stem": "A new internal reporting service is invoked randomly only a few times a week by the finance team. They deployed it to a dedicated Compute Engine VM, incurring continuous monthly costs for an idle machine. What Google Cloud serverless product is a better fit to optimize costs to $0 when the service is not in use?",
+          "options": [
+            { "key": "A", "text": "Google Kubernetes Engine (Standard)" },
+            { "key": "B", "text": "App Engine Flexible Environment" },
+            { "key": "C", "text": "Cloud Run" },
+            { "key": "D", "text": "Cloud SQL" }
+          ],
+          "answer": "C",
+          "explanation": "Cloud Run is a fully managed serverless platform for containerized applications. It automatically scales out to handle traffic and, crucially, scales to zero when there are no incoming requests, meaning you pay nothing (for compute) while the service is idle.",
+          "reference": "https://cloud.google.com/run/docs/overview/what-is-cloud-run"
+        },
+        {
+          "id": 91,
+          "section": "Optimizing performance and cost",
+          "difficulty": "foundational",
+          "stem": "As a DevOps engineer, you are tasked with identifying waste in your GCP environment. You want an automated tool that actively analyzes your project and suggests deleting idle Compute Engine VMs or orphaned persistent disks. Which tool provides this functionality natively?",
+          "options": [
+            { "key": "A", "text": "Cloud Asset Inventory" },
+            { "key": "B", "text": "Active Assist (Recommenders)" },
+            { "key": "C", "text": "Security Command Center" },
+            { "key": "D", "text": "Cloud Billing Export" }
+          ],
+          "answer": "B",
+          "explanation": "Active Assist is a portfolio of tools that use machine learning to provide recommendations. The Idle VM Recommender and Unattached Disk Recommender specifically look for underutilized resources and suggest deleting or resizing them to optimize costs.",
+          "reference": "https://cloud.google.com/active-assist/docs/overview"
+        },
+        {
+          "id": 92,
+          "section": "Optimizing performance and cost",
+          "difficulty": "applied",
+          "stem": "Your company runs a multi-tenant Google Cloud project shared by the Marketing, Engineering, and Data Science departments. The Finance team needs to generate a chargeback report showing exactly how much money each department spent last month. How do you enable this?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Apply GCP resource labels (e.g., `dept:marketing`) to all resources, enable Cloud Billing Export to BigQuery, and query the labels column."
+            },
+            {
+              "key": "B",
+              "text": "Create a separate Billing Account for each department and link them to the single project."
+            },
+            {
+              "key": "C",
+              "text": "Use the Quotas dashboard to track usage per department."
+            },
+            {
+              "key": "D",
+              "text": "Look at the IAM policies and correlate user emails with billing costs."
+            }
+          ],
+          "answer": "A",
+          "explanation": "Labels are key/value pairs attached to GCP resources specifically designed for cost allocation, chargeback, and billing breakdowns. By exporting Cloud Billing data to BigQuery, Finance can write SQL queries to group costs by the `dept` label.",
+          "reference": "https://cloud.google.com/billing/docs/how-to/export-data-bigquery"
+        },
+        {
+          "id": 93,
+          "section": "Optimizing performance and cost",
+          "difficulty": "foundational",
+          "stem": "Your application stores backup data in Cloud Storage. Compliance laws mandate that backups be retained for 5 years. However, these backups are almost never accessed. Which Cloud Storage class is the most cost-effective for this data?",
+          "options": [
+            { "key": "A", "text": "Standard Storage" },
+            { "key": "B", "text": "Nearline Storage" },
+            { "key": "C", "text": "Archive Storage" },
+            { "key": "D", "text": "Regional Storage" }
+          ],
+          "answer": "C",
+          "explanation": "Archive storage offers the absolute lowest storage cost per GB in Google Cloud Storage. It is designed specifically for data accessed less than once a year and retained for long periods (like regulatory backups). However, it has higher data retrieval costs if access is needed.",
+          "reference": "https://cloud.google.com/storage/docs/storage-classes#archive"
+        },
+        {
+          "id": 94,
+          "section": "Optimizing performance and cost",
+          "difficulty": "complex",
+          "stem": "Your CI/CD pipeline stores container images in Artifact Registry. Over time, storage costs have ballooned because every commit generates a new image tag. You only want to keep the last 5 images for the `main` branch, and delete all other untagged or old branch images. How should you automate this cost optimization?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Use Cloud Storage Object Lifecycle rules on the underlying Artifact Registry bucket."
+            },
+            {
+              "key": "B",
+              "text": "Configure Artifact Registry Cleanup Policies specifying a 'Keep most recent versions' rule for the main branch, and a 'Delete' rule for untagged images."
+            },
+            {
+              "key": "C",
+              "text": "Write a weekly cron job using `gcloud container images list-tags` to manually delete old images."
+            },
+            {
+              "key": "D",
+              "text": "Enable the 'Auto-purge' toggle in the Cloud Build settings."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Artifact Registry Cleanup Policies allow you to programmatically define retention logic. You can set conditional rules to keep the N most recent tagged images, keep images younger than X days, or automatically delete untagged/orphaned images, drastically reducing storage costs without manual scripts.",
+          "reference": "https://cloud.google.com/artifact-registry/docs/repositories/cleanup-policy"
+        },
+        {
+          "id": 95,
+          "section": "Optimizing performance and cost",
+          "difficulty": "applied",
+          "stem": "You need to run hundreds of concurrent Cloud Build CI/CD jobs, but you notice your builds are queuing and experiencing delays. You also want to optimize the cost by using custom, right-sized machine types (e.g., 2 vCPUs instead of 8) for lighter builds. What should you configure?",
+          "options": [
+            { "key": "A", "text": "Cloud Build Default Pool" },
+            { "key": "B", "text": "Cloud Build Private Pools" },
+            { "key": "C", "text": "GKE Build Runners" },
+            { "key": "D", "text": "Cloud Functions" }
+          ],
+          "answer": "B",
+          "explanation": "Cloud Build Private Pools offer dedicated capacity. Unlike the default shared pool, private pools allow you to bypass concurrency limits (reducing queuing), choose custom machine types to right-size the build environment (saving money), and peer with your VPC.",
+          "reference": "https://cloud.google.com/build/docs/private-pools/private-pools-overview"
+        },
+        {
+          "id": 96,
+          "section": "Optimizing performance and cost",
+          "difficulty": "foundational",
+          "stem": "Your team uses VPC Flow Logs for network security analysis. You notice the Cloud Logging ingestion costs have become extremely high due to the sheer volume of flow logs. How can you significantly reduce this cost while still maintaining a statistical overview of network traffic?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Change the VPC Flow Logs aggregation interval from 5 seconds to 15 minutes and reduce the sampling rate (e.g., to 0.1)."
+            },
+            {
+              "key": "B",
+              "text": "Disable Cloud Logging and export VPC Flow Logs directly to a local hard drive."
+            },
+            { "key": "C", "text": "Use Cloud Trace instead of VPC Flow Logs." },
+            { "key": "D", "text": "Delete the subnets and recreate them." }
+          ],
+          "answer": "A",
+          "explanation": "VPC Flow Logs volume can be tuned to save costs. By increasing the aggregation interval (logs are batched over a longer period) and decreasing the sampling rate (e.g., logging only 10% of flows instead of 100%), you dramatically reduce the volume of data sent to Cloud Logging while retaining statistical visibility.",
+          "reference": "https://cloud.google.com/vpc/docs/flow-logs#log-sampling"
+        },
+        {
+          "id": 97,
+          "section": "Optimizing performance and cost",
+          "difficulty": "applied",
+          "stem": "You are running multiple microservices on a GKE Standard cluster. Developers often request more CPU/Memory in their Pod manifests than the application actually uses, leading to physical nodes being half-empty (low bin-packing efficiency). What GKE feature eliminates node management overhead and bills you ONLY for the Pod resources requested?",
+          "options": [
+            { "key": "A", "text": "GKE Standard with Cluster Autoscaler" },
+            { "key": "B", "text": "GKE Autopilot" },
+            { "key": "C", "text": "GKE Node Auto-Provisioning" },
+            { "key": "D", "text": "Anthos Service Mesh" }
+          ],
+          "answer": "B",
+          "explanation": "GKE Autopilot fundamentally changes the billing model. Instead of paying for the underlying Compute Engine nodes (and paying for empty space/waste), you pay purely for the CPU, memory, and ephemeral storage requested by your Pods. Google manages the nodes entirely.",
+          "reference": "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview"
+        },
+        {
+          "id": 98,
+          "section": "Optimizing performance and cost",
+          "difficulty": "complex",
+          "stem": "A GKE Standard cluster runs web applications on standard `e2` nodes. Periodically, a data processing job needs to run as a Kubernetes Job that requires a GPU. You don't want to leave an expensive GPU node running 24/7. Which GKE feature allows the cluster to automatically create a GPU node precisely when the Job is scheduled, and delete it when the Job finishes?",
+          "options": [
+            { "key": "A", "text": "Horizontal Pod Autoscaler (HPA)" },
+            { "key": "B", "text": "Vertical Pod Autoscaler (VPA)" },
+            { "key": "C", "text": "Node Auto-Provisioning (NAP)" },
+            { "key": "D", "text": "Preemptible Node Pools" }
+          ],
+          "answer": "C",
+          "explanation": "Node Auto-Provisioning (NAP) works with the Cluster Autoscaler. When a Pod (like the GPU job) requests resources or hardware (like a GPU or specific taint) that don't exist in current node pools, NAP automatically creates a new, perfectly sized node pool to accommodate it, and deletes it when the demand drops.",
+          "reference": "https://cloud.google.com/kubernetes-engine/docs/how-to/node-auto-provisioning"
+        },
+        {
+          "id": 99,
+          "section": "Optimizing performance and cost",
+          "difficulty": "applied",
+          "stem": "Your security team exports all Cloud Audit logs to BigQuery for long-term analysis. Analysts regularly query these logs to investigate specific events that happened on a specific date. However, querying the massive dataset is becoming very slow and expensive. How do you optimize the BigQuery costs and performance?",
+          "options": [
+            { "key": "A", "text": "Enable BigQuery BI Engine." },
+            {
+              "key": "B",
+              "text": "Configure the BigQuery table to be Partitioned by the log timestamp (e.g., `timestamp` or `_PARTITIONTIME`)."
+            },
+            {
+              "key": "C",
+              "text": "Export the logs to Cloud Storage instead and use Cloud SQL to query them."
+            },
+            {
+              "key": "D",
+              "text": "Compress the logs before sending them to BigQuery."
+            }
+          ],
+          "answer": "B",
+          "explanation": "Table partitioning divides a large table into smaller segments, usually by date/time. When analysts query logs for a specific date, BigQuery only scans the data in that specific partition. Since BigQuery charges per bytes scanned, partitioning drastically reduces costs and improves query performance.",
+          "reference": "https://cloud.google.com/bigquery/docs/partitioned-tables"
+        },
+        {
+          "id": 100,
+          "section": "Optimizing performance and cost",
+          "difficulty": "foundational",
+          "stem": "Which discount does Google Cloud automatically apply to your bill if a Compute Engine instance runs for a significant portion of the billing month, without requiring you to make any upfront commitments?",
+          "options": [
+            { "key": "A", "text": "Committed Use Discounts (CUDs)" },
+            { "key": "B", "text": "Sustained Use Discounts (SUDs)" },
+            { "key": "C", "text": "Spot Pricing Discounts" },
+            { "key": "D", "text": "Free Tier Discounts" }
+          ],
+          "answer": "B",
+          "explanation": "Sustained Use Discounts (SUDs) are automatic discounts applied to specific Compute Engine resources when they run for a large portion (typically over 25%) of the billing month. Unlike CUDs, SUDs require no contract or upfront commitment.",
+          "reference": "https://cloud.google.com/compute/docs/sustained-use-discounts"
+        }
+      ]
+    </script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const dataNode = document.getElementById("questions-data");
+        let questions = [];
+        try {
+          questions = JSON.parse(dataNode.textContent);
+        } catch (e) {
+          console.error("Failed to load questions:", e);
+          alert("Error loading questions. Check console.");
+          return;
+        }
+
+        // State
+        const STORE_KEY = "gcp_devops_exam_v1";
+        let state = {
+          mode: null, // 'practice' or 'exam'
+          currentIndex: 0,
+          answers: {}, // id -> selectedKey
+          flags: [], // array of ids
+          timer: 0, // seconds
+          completed: false,
+        };
+
+        // Elements
+        const screenSetup = document.getElementById("screen-setup");
+        const screenQuiz = document.getElementById("screen-quiz");
+        const screenReview = document.getElementById("screen-review");
+        const btnStart = document.getElementById("btn-start");
+        const btnReset = document.getElementById("btn-reset");
+        const btnNext = document.getElementById("btn-next");
+        const btnPrev = document.getElementById("btn-prev");
+        const btnSubmit = document.getElementById("btn-submit");
+        const btnFlag = document.getElementById("btn-flag");
+        const timerDisplay = document.getElementById("header-timer");
+
+        let timerInterval;
+
+        // Init
+        loadState();
+
+        function loadState() {
+          const saved = localStorage.getItem(STORE_KEY);
+          if (saved) {
+            state = JSON.parse(saved);
+            if (state.completed) {
+              showReview();
+            } else if (state.mode) {
+              startQuiz(false); // resume
+            }
+          }
+        }
+
+        function saveState() {
+          localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        }
+
+        // Setup Event
+        btnStart.addEventListener("click", () => {
+          const mode = document.querySelector(
+            'input[name="mode"]:checked',
+          ).value;
+          const timeLimit =
+            parseInt(document.getElementById("time-limit").value) || 120;
+          state.mode = mode;
+          state.timer = timeLimit * 60;
+          state.currentIndex = 0;
+          state.answers = {};
+          state.flags = [];
+          state.completed = false;
+          startQuiz(true);
+        });
+
+        document.querySelectorAll('input[name="mode"]').forEach((r) => {
+          r.addEventListener("change", (e) => {
+            document.getElementById("timer-config").style.display =
+              e.target.value === "exam" ? "inline-block" : "none";
+          });
+        });
+
+        btnReset.addEventListener("click", () => {
+          if (
+            confirm(
+              "Are you sure you want to end this session and reset your progress?",
+            )
+          ) {
+            localStorage.removeItem(STORE_KEY);
+            location.reload();
+          }
+        });
+
+        function startQuiz(isNew) {
+          screenSetup.classList.add("hidden");
+          screenQuiz.classList.remove("hidden");
+          screenReview.classList.add("hidden");
+
+          if (state.mode === "exam") {
+            timerDisplay.classList.remove("hidden");
+            if (isNew || state.timer > 0) {
+              timerInterval = setInterval(tickTimer, 1000);
+              updateTimerDisplay();
+            }
+          } else {
+            timerDisplay.classList.add("hidden");
+          }
+
+          renderGrid();
+          renderQuestion();
+        }
+
+        function tickTimer() {
+          if (state.timer <= 0) {
+            clearInterval(timerInterval);
+            alert("Time is up! Submitting exam.");
+            finishExam();
+            return;
+          }
+          state.timer--;
+          updateTimerDisplay();
+          if (state.timer % 10 === 0) saveState();
+        }
+
+        function updateTimerDisplay() {
+          const m = Math.floor(state.timer / 60)
+            .toString()
+            .padStart(2, "0");
+          const s = (state.timer % 60).toString().padStart(2, "0");
+          timerDisplay.textContent = `Time: ${m}:${s}`;
+        }
+
+        // Quiz Navigation
+        btnNext.addEventListener("click", () => {
+          if (state.currentIndex < questions.length - 1) {
+            state.currentIndex++;
+            renderQuestion();
+            saveState();
+          }
+        });
+
+        btnPrev.addEventListener("click", () => {
+          if (state.currentIndex > 0) {
+            state.currentIndex--;
+            renderQuestion();
+            saveState();
+          }
+        });
+
+        btnSubmit.addEventListener("click", () => {
+          if (confirm("Are you ready to submit your exam?")) {
+            finishExam();
+          }
+        });
+
+        btnFlag.addEventListener("click", () => {
+          const qId = questions[state.currentIndex].id;
+          if (state.flags.includes(qId)) {
+            state.flags = state.flags.filter((id) => id !== qId);
+          } else {
+            state.flags.push(qId);
+          }
+          renderQuestion();
+          renderGrid();
+          saveState();
+        });
+
+        function renderQuestion() {
+          const q = questions[state.currentIndex];
+
+          // Header
+          document.getElementById("q-section").textContent = q.section;
+          document.getElementById("q-stem").textContent =
+            `${state.currentIndex + 1}. ${q.stem}`;
+
+          // Progress
+          const answeredCount = Object.keys(state.answers).length;
+          document.getElementById("progress-text").textContent =
+            `Question ${state.currentIndex + 1} of ${questions.length}`;
+          document.getElementById("progress-stats").textContent =
+            `${answeredCount} Answered | ${state.flags.length} Flagged`;
+          document.getElementById("progress-fill").style.width =
+            `${((state.currentIndex + 1) / questions.length) * 100}%`;
+
+          // Buttons
+          btnPrev.disabled = state.currentIndex === 0;
+
+          if (state.currentIndex === questions.length - 1) {
+            btnNext.classList.add("hidden");
+            btnSubmit.classList.remove("hidden");
+          } else {
+            btnNext.classList.remove("hidden");
+            btnSubmit.classList.add("hidden");
+          }
+
+          const isFlagged = state.flags.includes(q.id);
+          btnFlag.textContent = isFlagged ? "🏴 Unflag" : "🚩 Flag for review";
+          btnFlag.style.borderColor = isFlagged
+            ? "var(--warning)"
+            : "var(--border)";
+
+          // Options
+          const optContainer = document.getElementById("q-options");
+          optContainer.innerHTML = "";
+
+          const selectedKey = state.answers[q.id];
+          const isAnswered = !!selectedKey;
+          const showFeedback = state.mode === "practice" && isAnswered;
+
+          q.options.forEach((opt) => {
+            const btn = document.createElement("button");
+            btn.className = "option";
+
+            let optStateClass = "";
+            if (selectedKey === opt.key) optStateClass = "selected";
+
+            if (showFeedback) {
+              if (opt.key === q.answer) optStateClass = "correct";
+              else if (selectedKey === opt.key && opt.key !== q.answer)
+                optStateClass = "incorrect";
+              btn.disabled = true; // lock after answer in practice mode
+            }
+
+            if (optStateClass) btn.classList.add(optStateClass);
+
+            btn.innerHTML = `<strong style="min-width:24px;">${opt.key}.</strong> <span>${opt.text}</span>`;
+
+            if (!showFeedback) {
+              btn.addEventListener("click", () => {
+                state.answers[q.id] = opt.key;
+                saveState();
+                renderQuestion();
+                renderGrid();
+              });
+            }
+            optContainer.appendChild(btn);
+          });
+
+          // Explanation
+          const expDiv = document.getElementById("q-explanation");
+          if (showFeedback) {
+            document.getElementById("q-exp-text").textContent = q.explanation;
+            document.getElementById("q-exp-ref").href = q.reference;
+            expDiv.classList.add("visible");
+          } else {
+            expDiv.classList.remove("visible");
+          }
+
+          updateGridActive();
+        }
+
+        function renderGrid() {
+          const grid = document.getElementById("nav-grid");
+          grid.innerHTML = "";
+          questions.forEach((q, i) => {
+            const el = document.createElement("div");
+            el.className = "grid-item";
+            el.textContent = i + 1;
+            if (state.answers[q.id]) el.classList.add("answered");
+            if (state.flags.includes(q.id)) el.classList.add("flagged");
+
+            el.addEventListener("click", () => {
+              state.currentIndex = i;
+              renderQuestion();
+            });
+            grid.appendChild(el);
+          });
+          updateGridActive();
+        }
+
+        function updateGridActive() {
+          const items = document.querySelectorAll(".grid-item");
+          items.forEach((el, i) => {
+            if (i === state.currentIndex) el.classList.add("active");
+            else el.classList.remove("active");
+          });
+        }
+
+        function finishExam() {
+          clearInterval(timerInterval);
+          state.completed = true;
+          saveState();
+          showReview();
+        }
+
+        function showReview() {
+          screenQuiz.classList.add("hidden");
+          screenSetup.classList.add("hidden");
+          screenReview.classList.remove("hidden");
+
+          let correctCount = 0;
+          const sectionStats = {};
+
+          questions.forEach((q) => {
+            if (!sectionStats[q.section])
+              sectionStats[q.section] = { total: 0, correct: 0 };
+            sectionStats[q.section].total++;
+
+            if (state.answers[q.id] === q.answer) {
+              correctCount++;
+              sectionStats[q.section].correct++;
+            }
+          });
+
+          const pct = Math.round((correctCount / questions.length) * 100);
+          document.getElementById("res-score").textContent = pct;
+
+          const statusEl = document.getElementById("res-status");
+          if (pct >= 70) {
+            statusEl.textContent = "PASS";
+            statusEl.style.color = "var(--success)";
+          } else {
+            statusEl.textContent = "FAIL";
+            statusEl.style.color = "var(--error)";
+          }
+
+          let secHtml = "";
+          for (const [sec, stats] of Object.entries(sectionStats)) {
+            const secPct = Math.round((stats.correct / stats.total) * 100);
+            secHtml += `<div style="margin-bottom: 0.5rem; display:flex; justify-content:space-between;">
+        <span style="font-size:0.9rem;">${sec}</span>
+        <strong>${stats.correct}/${stats.total} (${secPct}%)</strong>
+      </div>`;
+          }
+          document.getElementById("res-sections").innerHTML = secHtml;
+
+          renderReviewList("all");
+        }
+
+        document
+          .getElementById("review-filter")
+          .addEventListener("change", (e) => {
+            renderReviewList(e.target.value);
+          });
+
+        function renderReviewList(filter) {
+          const list = document.getElementById("review-list");
+          list.innerHTML = "";
+
+          questions.forEach((q, i) => {
+            const selected = state.answers[q.id] || "None";
+            const isCorrect = selected === q.answer;
+            const isFlagged = state.flags.includes(q.id);
+
+            if (filter === "incorrect" && isCorrect) return;
+            if (filter === "flagged" && !isFlagged) return;
+
+            const item = document.createElement("div");
+            item.className = `card ${isCorrect ? "is-correct" : "is-incorrect"}`;
+
+            let html = `<div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Q${i + 1}. ${q.section} ${isFlagged ? '<span class="badge" style="background:var(--warning); color:black;">Flagged</span>' : ""}</div>`;
+            html += `<h4>${q.stem}</h4>`;
+
+            html += `<div class="options" style="pointer-events:none;">`;
+            q.options.forEach((opt) => {
+              let cls = "option";
+              if (opt.key === q.answer) cls += " correct";
+              else if (selected === opt.key && opt.key !== q.answer)
+                cls += " incorrect";
+              html += `<div class="${cls}"><strong>${opt.key}.</strong> <span>${opt.text}</span></div>`;
+            });
+            html += `</div>`;
+
+            html += `<div class="explanation visible">
+        <strong>Explanation:</strong> <p>${q.explanation}</p>
+        <a href="${q.reference}" target="_blank">Documentation &rarr;</a>
+      </div>`;
+
+            item.innerHTML = html;
+            list.appendChild(item);
+          });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener("keydown", (e) => {
+          if (state.completed || screenQuiz.classList.contains("hidden"))
+            return;
+
+          const q = questions[state.currentIndex];
+          const isAnswered = !!state.answers[q.id];
+          const isPractice = state.mode === "practice";
+          const canSelect = !(isPractice && isAnswered);
+
+          switch (e.key.toLowerCase()) {
+            case "a":
+            case "1":
+              if (canSelect) selectOption(q, "A");
+              break;
+            case "b":
+            case "2":
+              if (canSelect) selectOption(q, "B");
+              break;
+            case "c":
+            case "3":
+              if (canSelect) selectOption(q, "C");
+              break;
+            case "d":
+            case "4":
+              if (canSelect) selectOption(q, "D");
+              break;
+            case "arrowleft":
+              btnPrev.click();
+              break;
+            case "arrowright":
+              btnNext.click();
+              break;
+            case "f":
+              btnFlag.click();
+              break;
+            case "enter":
+              if (state.currentIndex === questions.length - 1)
+                btnSubmit.click();
+              break;
+          }
+        });
+
+        function selectOption(q, key) {
+          state.answers[q.id] = key;
+          saveState();
+          renderQuestion();
+          renderGrid();
+        }
+      });
+    </script>
+  </body>
+</html>
